@@ -39,7 +39,7 @@ public class FlywheelConstants {
     private static final DCMotor GEAR_BOX = DCMotor.getKrakenX60(MOTOR_IDS.length);
     
     /** the offset from the robot's center to the flywheel's position */
-    public static final Transform3d ROBOT_TO_FLYWHEEL = new Transform3d(0.0, 0.30, 0.20, new Rotation3d(0, 0, UnitConversions.degreesToRadians(90)));
+    public static final Transform3d ROBOT_TO_FLYWHEEL = new Transform3d(0.30, 0, 0.525, Rotation3d.kZero);
 
     // SYSID constants
 
@@ -79,8 +79,8 @@ public class FlywheelConstants {
         config.Slot0.kI = 0.2;
         config.Slot0.kD = 0.0;
 
-        config.Slot0.kV = 0.171;
-        config.Slot0.kS = 0.25;
+        config.Slot0.kV = 0.17307;
+        config.Slot0.kS = 0.10019;
 
         // hold gains
 
@@ -89,8 +89,8 @@ public class FlywheelConstants {
         config.Slot1.kI = 0.0;
         config.Slot1.kD = 0.0;
 
-        config.Slot1.kV = 0.171;
-        config.Slot1.kS = 0.25;
+        config.Slot1.kV = 0.17307;
+        config.Slot1.kS = 0.10019;
         
         // current limits
 

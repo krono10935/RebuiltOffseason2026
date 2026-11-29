@@ -167,8 +167,9 @@ public class ShotCalculator {
         maxDistance = 5.60; // TODO: find the real value
         phaseDelay = 0.015; // TODO: find the real value
 
-        putToMaps(2, 20, 28.5,1);
-        putToMaps(3, 24, 35, 1);
+        putToMaps(0.6988480558608343, 0.75, 30, 1);
+        putToMaps(2, 20, 28.5,1); // robotikono
+        putToMaps(3, 24, 35, 1); // robotkono
 
     }
 

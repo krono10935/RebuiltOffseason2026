@@ -63,8 +63,8 @@ public class RobotContainer {
 
   private final CommandXboxController driverXboxController;
   // private final CommandXboxController operatorXboxController;
-  private final RollerSubsystem rollerSubsystem;
-  private final PivotSubsystem pivotSubsystem;
+  // private final RollerSubsystem rollerSubsystem;
+  // private final PivotSubsystem pivotSubsystem;
   // private final IntakeCoordinator intakeCoordinator;
 
   // private final ShooterSubsystem shooterSubsystem;
@@ -97,7 +97,7 @@ public class RobotContainer {
     // generalRobotState = GeneralRobotState.getInstance();
 
     // rollerSubsystem = new RollerSubsystem();
-    pivotSubsystem = new PivotSubsystem();
+    // pivotSubsystem = new PivotSubsystem();
 
     // flywheelSubsystem = new FlywheelSubsystem();
     // hoodSubsystem = new HoodSubsystem();
@@ -117,7 +117,7 @@ public class RobotContainer {
 
     indexerSubsystem = new IndexerSubsystem();
 
-    rollerSubsystem = new RollerSubsystem();
+    // rollerSubsystem = new RollerSubsystem();
   
     vision = new Vision(GeneralRobotState.getInstance()::addVisionMeasurement, GeneralRobotState.getInstance()::getEstimatedPose);
     
@@ -139,42 +139,43 @@ public class RobotContainer {
     LoggedNetworkNumber hoodAngle = new LoggedNetworkNumber("ShooterTweak/HoodAngle", 15);
     LoggedNetworkNumber indexerDelay = new LoggedNetworkNumber("ShooterTweak/IndexerDelaySeconds", 1);
 
-    Command shootingCommand = Commands.parallel(
-        flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
-        hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
-        drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
-        Commands.sequence(
-          Commands.waitSeconds(indexerDelay.getAsDouble()),
-          indexerSubsystem.turnOnIndexer()
-        )
-      );
+    // Command shootingCommand = Commands.parallel(
+    //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
+    //     hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
+    //     drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
+    //     Commands.sequence(
+    //       Commands.waitSeconds(indexerDelay.getAsDouble()),
+    //       indexerSubsystem.turnOnIndexer()
+    //     )
+    //   );
 
-    Command disableShootingCommand = Commands.parallel(
-      flywheelSubsystem.stopCommand(),
-      hoodSubsystem.disableHoodCommand(),
-      indexerSubsystem.turnOffIndexer()
-    );
-
-    driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
-    driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
-    //driverXboxController.leftTrigger()
-    //  .whileTrue(rollerSubsystem.turnOnRoller())
-    //  .onFalse(rollerSubsystem.turnOffRoller());
-
-    // Command rBumperCommand = Commands.parallel(
-    //   flywheelSubsystem.spinUpCommand(() -> flywheelSpeed.get()),
-    //   hoodSubsystem.setAngleCommand(() -> Rotation2d.fromDegrees(hoodAngle.get())),
-    //   Commands.sequence(new WaitCommand(2), indexerSubsystem.turnOnIndexer())
-    // );
-
-
-    // Command rBumperCommandOff = Commands.parallel(
+    // Command disableShootingCommand = Commands.parallel(
     //   flywheelSubsystem.stopCommand(),
     //   hoodSubsystem.disableHoodCommand(),
     //   indexerSubsystem.turnOffIndexer()
     // );
 
-    // driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
+    // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
+    // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
+    //driverXboxController.leftTrigger()
+    //  .whileTrue(rollerSubsystem.turnOnRoller())
+    //  .onFalse(rollerSubsystem.turnOffRoller());
+
+    Command rBumperCommand = Commands.parallel(
+      flywheelSubsystem.spinUpCommand(() -> flywheelSpeed.get()),
+      hoodSubsystem.setAngleCommand(() -> Rotation2d.fromDegrees(hoodAngle.get())),
+      drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
+      Commands.sequence(new WaitCommand(2), indexerSubsystem.turnOnIndexer())
+    );
+
+
+    Command rBumperCommandOff = Commands.parallel(
+      flywheelSubsystem.stopCommand(),
+      hoodSubsystem.disableHoodCommand(),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
     // driverXboxController.b().whileTrue(rollerSubsystem.turnOnRoller())
     // .onFalse(rollerSubsystem.turnOffRoller());
 

@@ -12,6 +12,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.FunctionalCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.lib.math.IsNear;
 import frc.lib.statemachine.StateMachine;
@@ -84,15 +85,37 @@ public class HoodSubsystem extends SubsystemBase {
   * @return the command the set the hood's angle
   */
   public Command setAngleCommand(Supplier<Rotation2d> angleSupplier){
-    return Commands.runEnd(() -> this.setAngle(angleSupplier.get()),()->this.setAngle(Rotation2d.kZero), this).withName("setHoodAngle");
-  }
+    return new FunctionalCommand(
+      () -> {},
+      () -> this.setAngle(angleSupplier.get()), 
+      (interrupted) -> {
+        if (interrupted){
+          this.stop();
+        } else {
+          this.setAngle(Rotation2d.kZero);
+        }
+      },
+      () -> false,
+       this);  }
 
   /**
    * @param angleSupplier the wanted angle
    * @return the command the hold the hood's angle
    */
   public Command holdAngleCommand(Supplier<Rotation2d> angleSupplier) {
-    return Commands.runEnd(() -> this.holdAngle(angleSupplier.get()),()->this.setAngle(Rotation2d.kZero), this).withName("holdHoodAngle");
+    return new FunctionalCommand(
+      () -> {},
+      () -> this.holdAngle(angleSupplier.get()), 
+      (interrupted) -> {
+        if (interrupted){
+          this.stop();
+        } else {
+          this.setAngle(Rotation2d.kZero);
+        }
+      },
+      () -> false,
+       this);
+    // return Commands.runEnd(() -> this.holdAngle(angleSupplier.get()),()->this.setAngle(Rotation2d.kZero), this).withName("holdHoodAngle");
   }
 
   /**
@@ -106,7 +129,9 @@ public class HoodSubsystem extends SubsystemBase {
    * a command to disable the hood, sets angle to 0 and stops the motor
    * @return the command to disable the hood
    */
-  public Command disableHoodCommand() {
+  
+  
+   public Command disableHoodCommand() {
     StateMachine disableHoodStateMachine = new StateMachine("DisableHood_StateMachine");
 
     State zeroHoodState = disableHoodStateMachine.addState(setAngleCommand(() -> HoodConstants.HOOD_CLOSE_ANGLE), HoodConstants.ZERO_HOOD_STATE_NAME);

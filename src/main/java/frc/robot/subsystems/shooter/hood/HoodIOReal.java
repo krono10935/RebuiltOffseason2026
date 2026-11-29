@@ -79,7 +79,7 @@ public class HoodIOReal implements HoodIO {
             resetPIDController();
 
         state = HoodState.HOLDING_ANGLE;
-        hoodMotor.getClosedLoopController().setSetpoint(angle.getRotations(), ControlType.kPosition, ClosedLoopSlot.kSlot1);
+        // hoodMotor.getClosedLoopController().setSetpoint(angle.getRotations(), ControlType.kPosition, ClosedLoopSlot.kSlot1);
     }
 
     @Override
