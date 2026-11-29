@@ -15,6 +15,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
 import com.ctre.phoenix6.SignalLogger;
+import com.pathplanner.lib.commands.FollowPathCommand;
 import com.revrobotics.util.StatusLogger;
 
 import edu.wpi.first.wpilibj.DriverStation;
@@ -33,13 +34,16 @@ public class Robot extends LoggedRobot {
 
   private Command m_teleopSuperStructre;
 
+  private RobotContainer container;
+
   public Robot() {
 
     initializeLogging();
 
     new Trigger(()-> DriverStation.isDSAttached()).onTrue(new InstantCommand(() -> Elastic.selectTab("Autonomous")));
+    CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand().ignoringDisable(true));
 
-    RobotContainer.getInstance();
+    container = RobotContainer.getInstance();
   }
 
   private void initializeLogging(){
