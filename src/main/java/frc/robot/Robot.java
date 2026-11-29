@@ -24,6 +24,8 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.lib.dashboard.Elastic;
 import frc.lib.subsystem.VirtualSubSystem;
+import frc.robot.subsystems.drivetrain.Drivetrain;
+import frc.robot.subsystems.drivetrain.DrivetrainReal;
 
 public class Robot extends LoggedRobot {
 
@@ -123,7 +125,11 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void disabledInit() {
-    RobotContainer.getInstance().getDrivetrain().setBrakeMode(false);
+    Drivetrain drivetrain = RobotContainer.getInstance().getDrivetrain();
+
+    if (drivetrain instanceof DrivetrainReal){
+      drivetrain.setBrakeMode(false);
+    }
   }
 
   @Override
@@ -131,7 +137,11 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void disabledExit() {
-    RobotContainer.getInstance().getDrivetrain().setBrakeMode(true);
+    Drivetrain drivetrain = RobotContainer.getInstance().getDrivetrain();
+
+    if (drivetrain instanceof DrivetrainReal){
+      drivetrain.setBrakeMode(true);
+    }
   }
 
   @Override
@@ -148,7 +158,7 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void autonomousExit() {
-    // RobotContainer.getInstance().getDrivetrain().stop();
+    RobotContainer.getInstance().getDrivetrain().stop();
   }
 
   @Override

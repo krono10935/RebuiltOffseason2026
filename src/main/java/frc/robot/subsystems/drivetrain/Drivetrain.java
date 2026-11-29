@@ -62,6 +62,8 @@ public abstract class Drivetrain extends SubsystemBase {
       inputs.moduleStates[i] = io[i].getState();
       modulePositions[i] = io[i].getPosition();
     }
+
+    this.gyro.reset(AllianceFlipUtil.apply(new Rotation2d()));
   }
 
   @Override

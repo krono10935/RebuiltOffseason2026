@@ -11,6 +11,7 @@ import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import java.util.Optional;
 import java.util.function.DoubleSupplier;
@@ -53,8 +54,15 @@ public class PPController implements PathFollowingController {
         this.rotationController.enableContinuousInput(-Math.PI, Math.PI);
 
         this.xController.setIntegratorRange(-1.5, 1.5);
+        this.yController.setIntegratorRange(-1.5, 1.5);
+        this.rotationController.setIntegratorRange(-1.5, 1.5);
 
         Logger.recordOutput("thetaOutputOverride", false);
+
+        
+        SmartDashboard.putData(xController);
+        SmartDashboard.putData(yController);
+        SmartDashboard.putData(rotationController);
     }
 
     public PPController(PIDConstants translationConstants, PIDConstants rotationConstants) {
