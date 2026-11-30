@@ -175,6 +175,7 @@ simgui.json
 
 # Simulation data log directory
 logs/
+BuildConstants.java
 
 # Folder that has CTRE Phoenix Sim device config storage
 ctre_sim/
