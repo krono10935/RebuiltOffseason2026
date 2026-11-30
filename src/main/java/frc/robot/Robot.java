@@ -25,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.lib.dashboard.Elastic;
 import frc.lib.subsystem.VirtualSubSystem;
+import frc.robot.Constants.Mode;
 import frc.robot.subsystems.drivetrain.Drivetrain;
 import frc.robot.subsystems.drivetrain.DrivetrainReal;
 
@@ -59,7 +60,11 @@ public class Robot extends LoggedRobot {
           Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
           Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
       } else {
-          Logger.addDataReceiver(new NT4Publisher());
+          if (Constants.simMode == Mode.REAL) {
+            Logger.addDataReceiver(new NT4Publisher());
+          } else {
+            replayMode();
+          }
       }
      } else {
       switch (Constants.currentMode) {
@@ -85,11 +90,7 @@ public class Robot extends LoggedRobot {
           break;
 
         case REPLAY:
-          // Replaying a log, set up replay source
-          setUseTiming(false); // Run as fast as possible
-          String logPath = LogFileUtil.findReplayLog();
-          Logger.setReplaySource(new WPILOGReader(logPath));
-          Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
+          replayMode();
           break;
       }
     }
@@ -109,6 +110,15 @@ public class Robot extends LoggedRobot {
 
 
     Logger.start();
+  }
+
+
+  private void replayMode(){
+      setUseTiming(false); // Run as fast as possible
+      String logPath = LogFileUtil.findReplayLog();
+      System.out.println(logPath);
+      Logger.setReplaySource(new WPILOGReader(logPath));
+      Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
   }
 
   @Override
