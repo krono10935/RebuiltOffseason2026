@@ -10,7 +10,7 @@ public final class GyroIOPigeon implements GyroIO{
     private final Pigeon2 gyro;
 
     public GyroIOPigeon(int id){
-        this.gyro = new Pigeon2(id, Constants.canivore);
+        this.gyro = new Pigeon2(id, Constants.canivoreBus);
         gyro.getYaw().setUpdateFrequency(1.0 / ChassisConstants.LOOP_TIME_SECONDS);
         gyro.optimizeBusUtilization();
     }

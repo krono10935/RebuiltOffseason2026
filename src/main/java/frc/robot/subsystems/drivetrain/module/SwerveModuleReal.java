@@ -47,7 +47,7 @@ public class SwerveModuleReal extends SwerveModuleCTRE {
      * @return A configured CANCoder for the module
      */
     private static CANcoder createCANcoder(CTREModuleConstants constants){
-        CANcoder encoder = new CANcoder(constants.CAN_CODER_ID(), Constants.canivore);
+        CANcoder encoder = new CANcoder(constants.CAN_CODER_ID(), Constants.canivoreBus);
         var config = new CANcoderConfiguration();
         config.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
         config.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;

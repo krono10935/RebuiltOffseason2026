@@ -95,7 +95,7 @@ public class PPController implements PathFollowingController {
 
         SmartDashboard.putData("PP/xController", xController);
         SmartDashboard.putData("PP/yController", yController);
-        SmartDashboard.putData("PP/rotationControlle    r", rotationController);
+        SmartDashboard.putData("PP/rotationController", rotationController);
 
         Logger.recordOutput("PP/xOutput", xFeedback);
         Logger.recordOutput("PP/yOutput", yFeedback);
@@ -112,6 +112,9 @@ public class PPController implements PathFollowingController {
         Logger.recordOutput("PP/xFF", xFF);
         Logger.recordOutput("PP/yFF", yFF);
         Logger.recordOutput("PP/rotationFF", rotationFF);
+
+        Logger.recordOutput("PP/currentPose", currentPose);
+        Logger.recordOutput("PP/targetPose", targetState.pose);
 
         if(thetaOutputOverride.isPresent()){
             rotationOutput = thetaOutputOverride.get().getAsDouble();

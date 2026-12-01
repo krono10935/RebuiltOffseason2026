@@ -8,6 +8,8 @@ import java.time.Clock;
 
 import org.littletonrobotics.junction.Logger;
 
+import com.ctre.phoenix6.swerve.jni.SwerveJNI.ModulePosition;
+
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
@@ -73,12 +75,17 @@ public abstract class Drivetrain extends SubsystemBase {
     for (int i = 0; i < 4; i++){
         io[i].update();
         this.inputs.moduleStates[i] = io[i].getState();
-        modulePositions[i] = io[i].getPosition();
+        inputs.modulePositions[i] = io[i].getPosition();
     }
 
     inputs.speeds = kinematics.toChassisSpeeds(this.inputs.moduleStates);
 
     Logger.processInputs(getName(), inputs);
+
+    for (int i = 0; i < 4; i++){
+        modulePositions[i] = inputs.modulePositions[i];
+    }
+
     Logger.processInputs(getName() + "/gyro", gyroInputs);
 
     String currentCommand = getCurrentCommand() == null ? "None" : getCurrentCommand().getName();
