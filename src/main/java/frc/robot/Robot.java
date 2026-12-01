@@ -28,6 +28,7 @@ import frc.lib.subsystem.VirtualSubSystem;
 import frc.robot.Constants.Mode;
 import frc.robot.subsystems.drivetrain.Drivetrain;
 import frc.robot.subsystems.drivetrain.DrivetrainReal;
+import frc.robot.subsystems.drivetrain.DrivetrainSysID;
 
 public class Robot extends LoggedRobot {
 
@@ -138,12 +139,17 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void disabledInit() {
+  public void robotInit(){
     Drivetrain drivetrain = RobotContainer.getInstance().getDrivetrain();
 
     if (drivetrain instanceof DrivetrainReal){
       drivetrain.setBrakeMode(false);
     }
+  }
+
+  @Override
+  public void disabledInit() {
+
   }
 
   @Override
@@ -172,7 +178,12 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void autonomousExit() {
-    RobotContainer.getInstance().getDrivetrain().stop();
+    Drivetrain dt = RobotContainer.getInstance().getDrivetrain();
+    if (dt instanceof DrivetrainReal){
+      ((DrivetrainReal)dt).stop();
+    } else {
+      ((DrivetrainSysID) dt).setDriveVoltageAndSteerController(0);
+    }
   }
 
   @Override

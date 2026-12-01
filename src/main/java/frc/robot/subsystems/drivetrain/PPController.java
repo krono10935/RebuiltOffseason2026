@@ -95,7 +95,7 @@ public class PPController implements PathFollowingController {
 
         SmartDashboard.putData("PP/xController", xController);
         SmartDashboard.putData("PP/yController", yController);
-        SmartDashboard.putData("PP/rotationController", rotationController);
+        SmartDashboard.putData("PP/rotationControlle    r", rotationController);
 
         Logger.recordOutput("PP/xOutput", xFeedback);
         Logger.recordOutput("PP/yOutput", yFeedback);

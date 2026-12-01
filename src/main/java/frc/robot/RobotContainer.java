@@ -132,7 +132,7 @@ public class RobotContainer {
     // driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
 
     // driverXboxController.x().whileTrue(pivotSubsystem.openPivot()).onFalse(pivotSubsystem.closePivot());
-    driverXboxController.y().onTrue(drivetrain.resetGyroCommand());
+    driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
 
     LoggedNetworkNumber flywheelSpeed = new LoggedNetworkNumber("ShooterTweak/FlywheelSpeed", 20);
     LoggedNetworkNumber hoodAngle = new LoggedNetworkNumber("ShooterTweak/HoodAngle", 15);
@@ -154,8 +154,8 @@ public class RobotContainer {
       indexerSubsystem.turnOffIndexer()
     );
 
-    driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
-    driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
+    // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
+    // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
     //driverXboxController.leftTrigger()
     //  .whileTrue(rollerSubsystem.turnOnRoller())
     //  .onFalse(rollerSubsystem.turnOffRoller());

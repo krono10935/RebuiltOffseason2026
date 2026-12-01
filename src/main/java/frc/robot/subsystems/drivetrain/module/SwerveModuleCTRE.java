@@ -51,7 +51,7 @@ public abstract class SwerveModuleCTRE extends SwerveModuleIO {
     @Override
     public void setTargetState(SwerveModuleState targetState, int slot) {
         drivingMotor.setControl(new VelocityTorqueCurrentFOC(
-            targetState.speedMetersPerSecond * constants.DRIVE_GEAR_RATIO() / constants.UNIT_CONVERSION())
+            targetState.speedMetersPerSecond / constants.UNIT_CONVERSION())
             .withSlot(slot));
 
         steeringMotor.setControl(new PositionTorqueCurrentFOC(

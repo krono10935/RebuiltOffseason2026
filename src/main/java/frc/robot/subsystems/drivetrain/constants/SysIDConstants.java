@@ -10,7 +10,7 @@ public class SysIDConstants {
     /**
      * Voltage to use in dynamic mode for SYSID
      */
-    public static final double VOLT = 7.0;
+    public static final double VOLT = 12.0;
 
     /**
      * How many volts/second to add per second of the SYSID routine
@@ -22,5 +22,5 @@ public class SysIDConstants {
      * How many seconds to perform the test for the sysID routine
      * 
      */
-    public static final double TIMEOUT = 3;
+    public static final double TIMEOUT = 2;
 }
