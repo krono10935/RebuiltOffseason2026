@@ -106,9 +106,6 @@ public class RobotContainer {
     // indexerSubsystem = new IndexerSubsystem();
 
     // intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
-
-    autoChooser = registerNamedCommand();
-
     driverXboxController = new CommandXboxController(0);
 
     hoodSubsystem = new HoodSubsystem();
@@ -125,6 +122,8 @@ public class RobotContainer {
       ConduitApi.getInstance()::getPDPVoltage, Constants.CHASSIS_TYPE.constants
     );
 
+    autoChooser = registerNamedCommand();
+
     drivetrain.setDefaultCommand(drivetrain.driveCommand());
 
     // driverXboxController.a().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kForward));
@@ -133,7 +132,7 @@ public class RobotContainer {
     // driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
 
     // driverXboxController.x().whileTrue(pivotSubsystem.openPivot()).onFalse(pivotSubsystem.closePivot());
-    driverXboxController.y().onTrue(drivetrain.resetGyroCommand());
+    driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
 
     LoggedNetworkNumber flywheelSpeed = new LoggedNetworkNumber("ShooterTweak/FlywheelSpeed", 20);
     LoggedNetworkNumber hoodAngle = new LoggedNetworkNumber("ShooterTweak/HoodAngle", 15);
@@ -155,8 +154,8 @@ public class RobotContainer {
       indexerSubsystem.turnOffIndexer()
     );
 
-    driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
-    driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
+    // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
+    // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
     //driverXboxController.leftTrigger()
     //  .whileTrue(rollerSubsystem.turnOnRoller())
     //  .onFalse(rollerSubsystem.turnOffRoller());
@@ -253,17 +252,7 @@ public class RobotContainer {
    * @return the chosen autonomous command.
    */
   public Command getAutonomousCommand() {
-      var selectedAuto = autoChooser.get();
-
-      // Command autoCommand =
-      //         selectedAuto
-      //                 .andThen(drivetrain.idle());
-
-      CommandScheduler.getInstance().removeComposedCommand(selectedAuto);
-
-      // return autoCommand.withName(selectedAuto.getName());
-
-      return null;
+      return autoChooser.get();
   }
 
   /**
@@ -314,10 +303,10 @@ public class RobotContainer {
 
     // NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !generalRobotState.hasBalls()));
     
-    // LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("Auto", AutoBuilder.buildAutoChooser());
-    // autoChooser.onChange(this::displayChosenAuto);
-    // autoChooser.addDefaultOption("idle", drivetrain.idle());
+    LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("Auto", AutoBuilder.buildAutoChooser());
+    autoChooser.onChange(this::displayChosenAuto);
+    autoChooser.addDefaultOption("idle", drivetrain.idle());
 
-      return null;
+    return autoChooser;
   }
 }

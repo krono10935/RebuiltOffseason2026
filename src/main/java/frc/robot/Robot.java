@@ -15,6 +15,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
 import com.ctre.phoenix6.SignalLogger;
+import com.pathplanner.lib.commands.FollowPathCommand;
 import com.revrobotics.util.StatusLogger;
 
 import edu.wpi.first.wpilibj.DriverStation;
@@ -24,6 +25,10 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.lib.dashboard.Elastic;
 import frc.lib.subsystem.VirtualSubSystem;
+import frc.robot.Constants.Mode;
+import frc.robot.subsystems.drivetrain.Drivetrain;
+import frc.robot.subsystems.drivetrain.DrivetrainReal;
+import frc.robot.subsystems.drivetrain.DrivetrainSysID;
 
 public class Robot extends LoggedRobot {
 
@@ -31,13 +36,16 @@ public class Robot extends LoggedRobot {
 
   private Command m_teleopSuperStructre;
 
+  private RobotContainer container;
+
   public Robot() {
 
     initializeLogging();
 
     new Trigger(()-> DriverStation.isDSAttached()).onTrue(new InstantCommand(() -> Elastic.selectTab("Autonomous")));
+    CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand().ignoringDisable(true));
 
-    RobotContainer.getInstance();
+    container = RobotContainer.getInstance();
   }
 
   private void initializeLogging(){
@@ -53,7 +61,11 @@ public class Robot extends LoggedRobot {
           Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
           Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
       } else {
-          Logger.addDataReceiver(new NT4Publisher());
+          if (Constants.simMode == Mode.REAL) {
+            Logger.addDataReceiver(new NT4Publisher());
+          } else {
+            replayMode();
+          }
       }
      } else {
       switch (Constants.currentMode) {
@@ -79,11 +91,7 @@ public class Robot extends LoggedRobot {
           break;
 
         case REPLAY:
-          // Replaying a log, set up replay source
-          setUseTiming(false); // Run as fast as possible
-          String logPath = LogFileUtil.findReplayLog();
-          Logger.setReplaySource(new WPILOGReader(logPath));
-          Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
+          replayMode();
           break;
       }
     }
@@ -105,6 +113,15 @@ public class Robot extends LoggedRobot {
     Logger.start();
   }
 
+
+  private void replayMode(){
+      setUseTiming(false); // Run as fast as possible
+      String logPath = LogFileUtil.findReplayLog();
+      System.out.println(logPath);
+      Logger.setReplaySource(new WPILOGReader(logPath));
+      Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
+  }
+
   @Override
   public void robotPeriodic() {
     VirtualSubSystem.virtualperiodic();
@@ -122,8 +139,17 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
+  public void robotInit(){
+    Drivetrain drivetrain = RobotContainer.getInstance().getDrivetrain();
+
+    if (drivetrain instanceof DrivetrainReal){
+      drivetrain.setBrakeMode(false);
+    }
+  }
+
+  @Override
   public void disabledInit() {
-    RobotContainer.getInstance().getDrivetrain().setBrakeMode(false);
+
   }
 
   @Override
@@ -131,7 +157,11 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void disabledExit() {
-    RobotContainer.getInstance().getDrivetrain().setBrakeMode(true);
+    Drivetrain drivetrain = RobotContainer.getInstance().getDrivetrain();
+
+    if (drivetrain instanceof DrivetrainReal){
+      drivetrain.setBrakeMode(true);
+    }
   }
 
   @Override
@@ -148,7 +178,12 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void autonomousExit() {
-    // RobotContainer.getInstance().getDrivetrain().stop();
+    Drivetrain dt = RobotContainer.getInstance().getDrivetrain();
+    if (dt instanceof DrivetrainReal){
+      ((DrivetrainReal)dt).stop();
+    } else {
+      ((DrivetrainSysID) dt).setDriveVoltageAndSteerController(0);
+    }
   }
 
   @Override

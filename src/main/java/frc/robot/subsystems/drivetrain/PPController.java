@@ -11,6 +11,7 @@ import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import java.util.Optional;
 import java.util.function.DoubleSupplier;
@@ -53,8 +54,15 @@ public class PPController implements PathFollowingController {
         this.rotationController.enableContinuousInput(-Math.PI, Math.PI);
 
         this.xController.setIntegratorRange(-1.5, 1.5);
+        this.yController.setIntegratorRange(-1.5, 1.5);
+        this.rotationController.setIntegratorRange(-1.5, 1.5);
 
         Logger.recordOutput("thetaOutputOverride", false);
+
+        
+        SmartDashboard.putData(xController);
+        SmartDashboard.putData(yController);
+        SmartDashboard.putData(rotationController);
     }
 
     public PPController(PIDConstants translationConstants, PIDConstants rotationConstants) {
@@ -85,6 +93,10 @@ public class PPController implements PathFollowingController {
 
         double rotationOutput = rotationFeedback + rotationFF;
 
+        SmartDashboard.putData("PP/xController", xController);
+        SmartDashboard.putData("PP/yController", yController);
+        SmartDashboard.putData("PP/rotationController", rotationController);
+
         Logger.recordOutput("PP/xOutput", xFeedback);
         Logger.recordOutput("PP/yOutput", yFeedback);
         Logger.recordOutput("PP/rotationOutput", rotationFeedback);
@@ -100,6 +112,9 @@ public class PPController implements PathFollowingController {
         Logger.recordOutput("PP/xFF", xFF);
         Logger.recordOutput("PP/yFF", yFF);
         Logger.recordOutput("PP/rotationFF", rotationFF);
+
+        Logger.recordOutput("PP/currentPose", currentPose);
+        Logger.recordOutput("PP/targetPose", targetState.pose);
 
         if(thetaOutputOverride.isPresent()){
             rotationOutput = thetaOutputOverride.get().getAsDouble();

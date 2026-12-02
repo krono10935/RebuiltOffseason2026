@@ -21,7 +21,7 @@ public enum SwerveModulesMK5 {
     FRONT_LEFT(
             6,  0-0.5, 12
             ,
-            new PIDGains(10
+            new PIDGains(40
             , 0, 0, 0, 0, 0),
             new FeedForwardsGains(0.89531, 0.6),
             0.11406,
@@ -39,7 +39,7 @@ public enum SwerveModulesMK5 {
     FRONT_RIGHT(
             8,  -0.188477, 13
             ,
-            new PIDGains(10, 0, 0, 0, 0, 0),
+            new PIDGains(40, 0, 0, 0, 0, 0),
             new FeedForwardsGains(0.88424, 0.6),
             0.10722,
             5,
@@ -55,7 +55,7 @@ public enum SwerveModulesMK5 {
     BACK_LEFT(
             7, -0.015625 - 0.5, 11
             ,
-            new PIDGains(10, 0, 0, 0, 0, 0),
+            new PIDGains(40, 0, 0, 0, 0, 0),
             new FeedForwardsGains(0.93247, 0.6),
             0.16696,
             3,
@@ -72,7 +72,7 @@ public enum SwerveModulesMK5 {
     BACK_RIGHT(
             9,  0.79, 10
             ,
-            new PIDGains(10, 0, 0, 0, 0, 0),
+            new PIDGains(40, 0, 0, 0, 0, 0),
             new FeedForwardsGains(0.91425, 0.6),
             0.23967,
             2,

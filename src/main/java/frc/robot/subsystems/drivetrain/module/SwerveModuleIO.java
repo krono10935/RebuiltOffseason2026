@@ -94,4 +94,46 @@ public abstract class SwerveModuleIO {
         currentState.speedMetersPerSecond = getDriveVelocity();
         position.distanceMeters = getDriveDistance();
     }
+
+    public class SwerveModuleIOReplay extends SwerveModuleIO{
+
+        public SwerveModuleIOReplay(CTREModuleConstants constants){
+            super(constants);
+        }
+        
+        @Override
+        protected double getDriveVelocity() {
+            return 0;
+        }
+
+        @Override
+        protected double getDriveDistance() {
+            // TODO Auto-generated method stub
+            return 0;
+        }
+
+        @Override
+        protected double getSteerAngle() {
+            // TODO Auto-generated method stub
+            return 0;
+        }
+
+        @Override
+        public void setTargetState(SwerveModuleState targetState, int slot) {}
+
+        @Override
+        public void setBrakeMode(boolean isBrake) {}
+
+        @Override
+        public void setDriveVoltageAndSteerAngle(double voltage, Rotation2d angle) {}
+
+        @Override
+        public void setSteerVoltage(double voltage) {}
+
+        @Override
+        public void update(){
+            
+        }
+
+    }
 }

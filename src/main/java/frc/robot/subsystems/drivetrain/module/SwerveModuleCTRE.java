@@ -22,10 +22,10 @@ public abstract class SwerveModuleCTRE extends SwerveModuleIO {
     
     protected SwerveModuleCTRE(CTREModuleConstants constants){
         super(constants);
-        drivingMotor = new TalonFX(constants.DRIVE_ID(), Constants.canivore);
+        drivingMotor = new TalonFX(constants.DRIVE_ID(), Constants.canivoreBus);
         drivingMotor.getConfigurator().apply(constants.DRIVING_CONFIG());
 
-        steeringMotor = new TalonFX(constants.STEER_ID(), Constants.canivore);
+        steeringMotor = new TalonFX(constants.STEER_ID(), Constants.canivoreBus);
         steeringMotor.getConfigurator().apply(constants.STEERING_CONFIG());
 
     }
@@ -51,8 +51,7 @@ public abstract class SwerveModuleCTRE extends SwerveModuleIO {
     @Override
     public void setTargetState(SwerveModuleState targetState, int slot) {
         drivingMotor.setControl(new VelocityTorqueCurrentFOC(
-            targetState.speedMetersPerSecond * 
-            constants.DRIVE_GEAR_RATIO() / constants.UNIT_CONVERSION())
+            targetState.speedMetersPerSecond / constants.UNIT_CONVERSION())
             .withSlot(slot));
 
         steeringMotor.setControl(new PositionTorqueCurrentFOC(

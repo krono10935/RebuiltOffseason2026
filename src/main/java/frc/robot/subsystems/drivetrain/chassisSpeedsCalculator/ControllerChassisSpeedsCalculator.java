@@ -78,8 +78,8 @@ public class ControllerChassisSpeedsCalculator {
 
     public ControllerChassisSpeedsCalculator(ChassisSpeedConfig speedConfig, double moduleDistanceFromCenterMeters){
         this.speedConfig = speedConfig;
-        this.MIN_ANGULAR_SPEED = speedConfig.minLinearSpeed() / moduleDistanceFromCenterMeters / 2;
-        this.MAX_ANGULAR_SPEED = speedConfig.maxLinearSpeed() / moduleDistanceFromCenterMeters / 2;
+        this.MIN_ANGULAR_SPEED = speedConfig.minLinearSpeed() / moduleDistanceFromCenterMeters;
+        this.MAX_ANGULAR_SPEED = speedConfig.maxLinearSpeed() / moduleDistanceFromCenterMeters;
     }
 
         /**
@@ -125,7 +125,7 @@ public class ControllerChassisSpeedsCalculator {
 
         double xSpeed = CONTROLLER_MODE.calculateStick(deadband(-controller.getLeftY())) * speed;
         double ySpeed = CONTROLLER_MODE.calculateStick(deadband(-controller.getLeftX())) * speed;
-        double thetaSpeed = CONTROLLER_MODE.calculateStick(deadband(-controller.getRightX())) * angularSpeed;
+        double thetaSpeed = CONTROLLER_MODE.calculateStick(deadband(controller.getRightX())) * angularSpeed;
 
         Logger.recordOutput("drivetrain/controller/xSpeed", xSpeed);
         Logger.recordOutput("drivetrain/controller/ySpeed", ySpeed);

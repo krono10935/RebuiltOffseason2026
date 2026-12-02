@@ -14,11 +14,11 @@ public class Constants {
     public static final boolean IS_COMP = false;
     public static final Alliance DEFAULT_ALLIANCE = Alliance.Blue;
     
-    public static final Mode simMode = Mode.REAL;
+    public static final Mode simMode = Mode.REPLAY;
     public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
-    public static final CANBus rio = new CANBus("rio");
-    public static final CANBus canivore = new CANBus("Canivore");
+    public static final CANBus rioBus = new CANBus("rio");
+    public static final CANBus canivoreBus = new CANBus("Canivore");
 
     public static boolean isPit = false; //TODO update before match
 
