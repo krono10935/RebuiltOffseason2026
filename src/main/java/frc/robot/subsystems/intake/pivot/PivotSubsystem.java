@@ -1,6 +1,9 @@
 package frc.robot.subsystems.intake.pivot;
 
 import frc.robot.GeneralRobotState;
+
+import java.util.function.DoubleSupplier;
+
 import org.littletonrobotics.junction.Logger;
 
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -172,6 +175,13 @@ s    */
         );
     }
 
+    public Command setDutyCycle(DoubleSupplier dutyCycleSupplier) {
+        return Commands.run(
+            () -> io.setDutyCycle(dutyCycleSupplier.getAsDouble()),
+            this
+        );
+    }
+
     /**
      * A command that closes the pivot
      * @return A command that closes the pivot
@@ -181,7 +191,7 @@ s    */
             () -> setRotation(PivotConstants.PIVOT_CLOSE_ANGLE),
             this::stop,
             this
-        );
+        ).until(() -> isPivotClose());
     }
 
     /**

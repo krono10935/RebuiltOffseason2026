@@ -117,6 +117,15 @@ public class IntakeCoordinator {
         return intakeCommandFactory(RollerState.OFF, PivotState.CLOSE, changePivotStateSlow);
     }
 
+    public Command openWithHopper() {
+        return Commands.sequence(
+            pivot.setDutyCycle(() -> -1).withTimeout(0.5),
+            pivot.setDutyCycle(() -> 0.1).withTimeout(0.25),
+            pivot.setDutyCycle(() -> -1).withTimeout(0.5),
+            pivot.stopPivot()
+        );
+    }
+
     /**
      * @param changePivotStateSlow Whether we should open/close the pivot using a trapezoid profile. Should be used if the hopper is full with fuel.
      * @return A command that opens the pivot and turns the roller off(at the same time).

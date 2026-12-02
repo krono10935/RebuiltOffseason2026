@@ -30,6 +30,12 @@ public interface PivotIO {
      * @param rotation The wanted rotation
 s     */
     void setRotationSlow(Rotation2d rotation);
+
+    /**
+     * apply duty cycle to the pivot in order to make stupid hopper open yay
+     * @param dutyCycle duty cycle
+     */
+    void setDutyCycle(double dutyCycle);
     
     /**
      * Stops the pivot

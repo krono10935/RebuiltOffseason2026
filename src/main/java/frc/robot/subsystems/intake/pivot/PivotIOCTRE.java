@@ -2,6 +2,7 @@ package frc.robot.subsystems.intake.pivot;
 
 import org.littletonrobotics.junction.Logger;
 
+import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.math.controller.PIDController;
@@ -16,7 +17,7 @@ public class PivotIOCTRE implements PivotIO {
     private boolean isActive = false;
 
     private final ProfiledPIDController controller = 
-        new ProfiledPIDController(8,3,0.5, new Constraints(5, 5));
+        new ProfiledPIDController(20, 0,0, new Constraints(5, 5));
 
     public PivotIOCTRE() {
         motor = new TalonFX(PivotConstants.MOTOR_CANID);
@@ -76,6 +77,11 @@ public class PivotIOCTRE implements PivotIO {
         Logger.recordOutput("Pivot/PIDController/Measurment", getAbsoluteEncoderPos());
 
 
+    }
+
+    @Override
+    public void setDutyCycle(double dutyCycle) {
+        motor.setControl(new DutyCycleOut(dutyCycle));
     }
 
 
