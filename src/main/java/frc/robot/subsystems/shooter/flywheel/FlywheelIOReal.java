@@ -20,26 +20,27 @@ public class FlywheelIOReal implements FlywheelIO {
         flywheelMotors = new TalonFX[4];
 
 
-        // flywheelMotors[0] = new TalonFX(FlywheelConstants.MOTOR_IDS[0]); // flywheelMotors[0] is the leading motor
-        // flywheelMotors[0].getConfigurator().apply(FlywheelConstants.getLeadConfig(FlywheelConstants.LEAD_INVERTED));
+        flywheelMotors[0] = new TalonFX(FlywheelConstants.MOTOR_IDS[0]); // flywheelMotors[0] is the leading motor
+        flywheelMotors[0].getConfigurator().apply(FlywheelConstants.getLeadConfig(FlywheelConstants.LEAD_INVERTED));
 
-        // flywheelMotors[1] = new TalonFX(FlywheelConstants.MOTOR_IDS[1]);
-        // flywheelMotors[1].getConfigurator().apply(FlywheelConstants.getLeadConfig(false));
+        flywheelMotors[1] = new TalonFX(FlywheelConstants.MOTOR_IDS[1]);
+        flywheelMotors[1].getConfigurator().apply(FlywheelConstants.getLeadConfig(false));
 
         flywheelMotors[2] = new TalonFX(FlywheelConstants.MOTOR_IDS[2]);
         flywheelMotors[2].getConfigurator().apply(FlywheelConstants.getLeadConfig(true));
 
         flywheelMotors[3] = new TalonFX(FlywheelConstants.MOTOR_IDS[3]);
         flywheelMotors[3].getConfigurator().apply(FlywheelConstants.getLeadConfig(true));
-        // for (int i = 1; i < flywheelMotors.length; i++){
-        //     flywheelMotors[i] = new TalonFX(FlywheelConstants.MOTOR_IDS[i]);
 
-        //     boolean inverted = i >= flywheelMotors.length / 2; // half the motors are inverted
+        for (int i = 1; i < flywheelMotors.length; i++){
+            flywheelMotors[i] = new TalonFX(FlywheelConstants.MOTOR_IDS[i]);
 
-        //     flywheelMotors[i].getConfigurator().apply(FlywheelConstants.getFollowerConfig(inverted));
+            boolean inverted = i >= flywheelMotors.length / 2; // half the motors are inverted
 
-        //     flywheelMotors[i].setControl(new Follower(FlywheelConstants.MOTOR_IDS[0], MotorAlignmentValue.Opposed)); // TODO: understand how aligned works, we set it to inverted above this so does it align with the original or the inverted mode
-        // }
+            flywheelMotors[i].getConfigurator().apply(FlywheelConstants.getFollowerConfig(inverted));
+
+            flywheelMotors[i].setControl(new Follower(FlywheelConstants.MOTOR_IDS[0], MotorAlignmentValue.Opposed)); // TODO: understand how aligned works, we set it to inverted above this so does it align with the original or the inverted mode
+        }
     }
 
 
@@ -54,8 +55,8 @@ public class FlywheelIOReal implements FlywheelIO {
     @Override
     public void spinUp(double mps) {
         ControlRequest request = new VelocityVoltage(mps / FlywheelConstants.FLYWHEEL_CIRCUMFERENCE).withSlot(0);
-        // getLeadMotor().setControl(request);
-        // flywheelMotors[1].setControl(request);
+        getLeadMotor().setControl(request);
+        flywheelMotors[1].setControl(request);
         flywheelMotors[2].setControl(request);
         flywheelMotors[3].setControl(request);
     }
@@ -67,15 +68,15 @@ public class FlywheelIOReal implements FlywheelIO {
 
     @Override
     public void setVoltage(double voltage) {
-        // getLeadMotor().setVoltage(voltage);
-        // flywheelMotors[1].setVoltage(voltage);
+        getLeadMotor().setVoltage(voltage);
+        flywheelMotors[1].setVoltage(voltage);
         flywheelMotors[2].setVoltage(-voltage);
         flywheelMotors[3].setVoltage(-voltage);
     }
 
     @Override
     public void stop() {
-        for (int i = 2; i < flywheelMotors.length; i++){
+        for (int i = 0; i < flywheelMotors.length; i++){
             flywheelMotors[i].stopMotor();
         }
     }
@@ -83,15 +84,15 @@ public class FlywheelIOReal implements FlywheelIO {
     @Override
     public void updateInputs(FlywheelInputs inputs) {
 
-        inputs.speedMPS = flywheelMotors[2].getVelocity().getValueAsDouble() * FlywheelConstants.FLYWHEEL_CIRCUMFERENCE;
+        inputs.speedMPS = getLeadMotor().getVelocity().getValueAsDouble() * FlywheelConstants.FLYWHEEL_CIRCUMFERENCE;
 
-        inputs.speedRPS = flywheelMotors[2].getVelocity().getValueAsDouble();
+        inputs.speedRPS = getLeadMotor().getVelocity().getValueAsDouble();
 
-        inputs.isAtGoal = IsNear.isNear(inputs.speedMPS, flywheelMotors[2].getClosedLoopReference().getValueAsDouble() * FlywheelConstants.FLYWHEEL_CIRCUMFERENCE, FlywheelConstants.MPS_TOLERANCE);
+        inputs.isAtGoal = IsNear.isNear(inputs.speedMPS, getLeadMotor().getClosedLoopReference().getValueAsDouble() * FlywheelConstants.FLYWHEEL_CIRCUMFERENCE, FlywheelConstants.MPS_TOLERANCE);
 
-        inputs.positionRot = flywheelMotors[2].getPosition().getValueAsDouble();
+        inputs.positionRot = getLeadMotor().getPosition().getValueAsDouble();
 
-        inputs.voltage = flywheelMotors[2].getMotorVoltage().getValueAsDouble();
+        inputs.voltage = getLeadMotor().getMotorVoltage().getValueAsDouble();
     }
 
     @Override

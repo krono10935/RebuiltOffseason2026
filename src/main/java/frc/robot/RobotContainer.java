@@ -107,7 +107,6 @@ public class RobotContainer {
 
     // intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
 
-    autoChooser = registerNamedCommand();
 
     driverXboxController = new CommandXboxController(0);
 
@@ -124,6 +123,8 @@ public class RobotContainer {
     drivetrain = new DrivetrainReal(
       ConduitApi.getInstance()::getPDPVoltage, Constants.CHASSIS_TYPE.constants
     );
+
+    autoChooser = registerNamedCommand();
 
     drivetrain.setDefaultCommand(drivetrain.driveCommand());
 
@@ -174,6 +175,7 @@ public class RobotContainer {
       hoodSubsystem.disableHoodCommand(),
       indexerSubsystem.turnOffIndexer()
     );
+
 
     driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
     // driverXboxController.b().whileTrue(rollerSubsystem.turnOnRoller())
@@ -315,10 +317,10 @@ public class RobotContainer {
 
     // NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !generalRobotState.hasBalls()));
     
-    // LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("Auto", AutoBuilder.buildAutoChooser());
-    // autoChooser.onChange(this::displayChosenAuto);
-    // autoChooser.addDefaultOption("idle", drivetrain.idle());
+    LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("Auto", AutoBuilder.buildAutoChooser());
+    autoChooser.onChange(this::displayChosenAuto);
+    autoChooser.addDefaultOption("idle", drivetrain.idle());
 
-      return null;
+      return autoChooser;
   }
 }
