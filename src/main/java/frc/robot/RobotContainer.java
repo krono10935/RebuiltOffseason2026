@@ -64,8 +64,8 @@ public class RobotContainer {
   private final CommandXboxController driverXboxController;
   // private final CommandXboxController operatorXboxController;
   private final RollerSubsystem rollerSubsystem;
-  // private final PivotSubsystem pivotSubsystem;
-  // private final IntakeCoordinator intakeCoordinator;
+  private final PivotSubsystem pivotSubsystem;
+  private final IntakeCoordinator intakeCoordinator;
 
   // private final ShooterSubsystem shooterSubsystem;
   
@@ -97,24 +97,24 @@ public class RobotContainer {
     // generalRobotState = GeneralRobotState.getInstance();
 
     rollerSubsystem = new RollerSubsystem();
-    // pivotSubsystem = new PivotSubsystem();
+    pivotSubsystem = new PivotSubsystem();
 
-    // flywheelSubsystem = new FlywheelSubsystem();
-    // hoodSubsystem = new HoodSubsystem();
-    // shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
-
-    // indexerSubsystem = new IndexerSubsystem();
-
-    // intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
-
-
-    driverXboxController = new CommandXboxController(0);
-    intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
-    hoodSubsystem = new HoodSubsystem();
     flywheelSubsystem = new FlywheelSubsystem();
+    hoodSubsystem = new HoodSubsystem();
     shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
 
     indexerSubsystem = new IndexerSubsystem();
+
+    intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
+
+
+    driverXboxController = new CommandXboxController(0);
+    // intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
+    // hoodSubsystem = new HoodSubsystem();
+    // flywheelSubsystem = new FlywheelSubsystem();
+    // shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
+
+    // indexerSubsystem = new IndexerSubsystem();
 
     // rollerSubsystem = new RollerSubsystem();
   
@@ -134,7 +134,7 @@ public class RobotContainer {
     // driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
 
     // driverXboxController.x().whileTrue(pivotSubsystem.openPivot()).onFalse(pivotSubsystem.closePivot());
-    driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
+    // driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
 
     // Command shootingCommand = Commands.parallel(
     //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
@@ -146,25 +146,25 @@ public class RobotContainer {
     //     )
     //   );
 
-    driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
+    // driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
 
-    Command shootingCommand = Commands.parallel(
-        flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
-        hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
-        drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
-        Commands.sequence(
-          Commands.waitSeconds(indexerDelay.getAsDouble()),
-          indexerSubsystem.turnOnIndexer()
-        )
-      );
+    // Command shootingCommand = Commands.parallel(
+    //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
+    //     hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
+    //     drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
+    //     Commands.sequence(
+    //       Commands.waitSeconds(2),
+    //       indexerSubsystem.turnOnIndexer()
+    //     )
+    //   );
 
-    Command disableShootingCommand = Commands.parallel(
-      flywheelSubsystem.stopCommand(),
-      hoodSubsystem.disableHoodCommand(),
-      indexerSubsystem.turnOffIndexer()
-    );
+    // Command disableShootingCommand = Commands.parallel(
+    //   flywheelSubsystem.stopCommand(),
+    //   hoodSubsystem.disableHoodCommand(),
+    //   indexerSubsystem.turnOffIndexer()
+    // );
 
-    driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
+    // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
     // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
     // driverXboxController.leftTrigger()
     //  .whileTrue(rollerSubsystem.turnOnRoller())
@@ -183,9 +183,9 @@ public class RobotContainer {
     //   hoodSubsystem.disableHoodCommand(),
     //   indexerSubsystem.turnOffIndexer()
     // );
-    driverXboxController.leftBumper().
-    whileTrue(intakeCoordinator.openWithHopper()).
-    onFalse(intakeCoordinator.disableIntake(false));
+    // driverXboxController.leftBumper().
+    // whileTrue(intakeCoordinator.openWithHopper()).
+    // onFalse(intakeCoordinator.disableIntake(false));
 
 
     // driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
@@ -235,6 +235,59 @@ public class RobotContainer {
 
   }
 
+  public void configureBindingsGood(){
+    Command normalClosed = normalStateCommand(
+      intakeCoordinator.disableIntake(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOpenOff = normalStateCommand(
+      intakeCoordinator.openPivotOffRoller(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOpenOn = normalStateCommand(
+      intakeCoordinator.deployIntake(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOuttake = normalStateCommand(
+      intakeCoordinator.deployIntakeReverse(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command shootingClosed = shootingStateCommand(intakeCoordinator.closePivotOnRoller(true));
+
+    Command shootingIntake = shootingStateCommand(intakeCoordinator.deployIntake(false));
+
+    SuperStructure.getInstance().INTAKE_TRIGGER.whileTrue(normalOpenOn).onFalse(normalOpenOff);
+    SuperStructure.getInstance().OUTTAKE_TRIGGER.whileTrue(normalOuttake).onFalse(normalOpenOff);
+    SuperStructure.getInstance().CLOSE_INTAKE_TRIGGER.onTrue(normalClosed);
+    SuperStructure.getInstance().SHOOTING_TRIGGER.whileTrue(shootingClosed);
+    SuperStructure.getInstance().SHOOTING_TRIGGER.and(SuperStructure.getInstance().INTAKE_TRIGGER);
+  }
+
+  private Command shootingStateCommand(Command intakeCommand) {
+    return Commands.parallel(
+            shooterSubsystem.shootCommand(),
+            intakeCommand,
+            indexerSubsystem.turnOnIndexer().onlyWhile(SuperStructure.getInstance().SHOOTING_TRIGGER),
+            drivetrain.defenseModeCommand()
+    );
+  }
+
+  private Command normalStateCommand(
+        Command intakeCommand,
+        Command indexerCommand) {
+
+      return Commands.parallel(
+              intakeCommand,
+              indexerCommand,
+              shooterSubsystem.disableShooterCommand(),
+              drivetrain.driveCommand()
+      );
+  }
+
   public CommandXboxController getDriverXboxController() {
       return driverXboxController;
   }
@@ -243,21 +296,21 @@ public class RobotContainer {
   //     return operatorXboxController;
   // }
 
-  // public ShooterSubsystem getShooter(){
-  //     return shooterSubsystem;
-  // }
+  public ShooterSubsystem getShooter(){
+      return shooterSubsystem;
+  }
 
-  // public FlywheelSubsystem getFlywheel() {
-  //   return flywheelSubsystem;
-  // }
+  public FlywheelSubsystem getFlywheel() {
+    return flywheelSubsystem;
+  }
 
-  // public IndexerSubsystem getIndexer(){
-  //     return indexerSubsystem;
-  // }
+  public IndexerSubsystem getIndexer(){
+      return indexerSubsystem;
+  }
 
-  // public IntakeCoordinator getIntake(){
-  //     return intakeCoordinator;
-  // }
+  public IntakeCoordinator getIntake(){
+      return intakeCoordinator;
+  }
 
   public DrivetrainReal getDrivetrain(){
     return drivetrain;

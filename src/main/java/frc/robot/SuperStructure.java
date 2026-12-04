@@ -30,7 +30,7 @@ public class SuperStructure extends SuperStructureBase {
     private final CommandXboxController driverXboxController;
 
     /** Controller used for subsystem controls and pit testing. */
-    private final CommandXboxController operatorXboxController;
+//     private final CommandXboxController operatorXboxController;
 
     /** Driver trigger used to enter shooting mode. */
     public final Trigger SHOOTING_TRIGGER;
@@ -48,13 +48,13 @@ public class SuperStructure extends SuperStructureBase {
     public final Trigger RESET_GYRO_TRIGGER;
 
     /** Operator button used to disable or enable the shooter. */
-    public final Trigger DISABLE_SHOOTER_TRIGGER;
+//     public final Trigger DISABLE_SHOOTER_TRIGGER;
 
-    /** Operator button used to disable or enable the intake. */
-    public final Trigger DISABLE_INTAKE_TRIGGER;
+//     /** Operator button used to disable or enable the intake. */
+//     public final Trigger DISABLE_INTAKE_TRIGGER;
 
-    /** Operator button used to disable or enable the indexer. */
-    public final Trigger DISABLE_INDEXER_TRIGGER;
+//     /** Operator button used to disable or enable the indexer. */
+//     public final Trigger DISABLE_INDEXER_TRIGGER;
 
     /** Shooter subsystem controlled by the SuperStructure. */
     private final ShooterSubsystem shooter;
@@ -96,13 +96,13 @@ public class SuperStructure extends SuperStructureBase {
         driverXboxController =
                 RobotContainer.getInstance().getDriverXboxController();
 
-        operatorXboxController = null;
-                // RobotContainer.getInstance().getOperatorXboxController();
+        // operatorXboxController = 
+        //         RobotContainer.getInstance().getOperatorXboxController();
 
-        drivetrain = null; //RobotContainer.getInstance().getDrivetrain();
-        shooter = null; //RobotContainer.getInstance().getShooter();
-        indexer = null; //RobotContainer.getInstance().getIndexer();
-        intake = null; //RobotContainer.getInstance().getIntake();
+        drivetrain = RobotContainer.getInstance().getDrivetrain();
+        shooter = RobotContainer.getInstance().getShooter();
+        indexer = RobotContainer.getInstance().getIndexer();
+        intake = RobotContainer.getInstance().getIntake();
 
         disabledAllCommand = Commands.parallel(
                 shooter.disableShooterCommand(), 
@@ -111,15 +111,16 @@ public class SuperStructure extends SuperStructureBase {
                 intake.haltAllIntakeCommand()
         );
 
-        SHOOTING_TRIGGER = driverXboxController.rightTrigger();
+        SHOOTING_TRIGGER = driverXboxController.a();
         INTAKE_TRIGGER = driverXboxController.leftTrigger();
         OUTTAKE_TRIGGER = driverXboxController.leftBumper();
         CLOSE_INTAKE_TRIGGER = driverXboxController.b();
         RESET_GYRO_TRIGGER = driverXboxController.start();
 
-        DISABLE_SHOOTER_TRIGGER = operatorXboxController.a();
-        DISABLE_INTAKE_TRIGGER = operatorXboxController.b();
-        DISABLE_INDEXER_TRIGGER = operatorXboxController.x();
+
+        // DISABLE_SHOOTER_TRIGGER = operatorXboxController.a();
+        // DISABLE_INTAKE_TRIGGER = operatorXboxController.b();
+        // DISABLE_INDEXER_TRIGGER = operatorXboxController.x();
 
         registerSuperStructureState();
         configureBindings();
@@ -139,17 +140,17 @@ public class SuperStructure extends SuperStructureBase {
                 drivetrain.resetGyroCommand()
         );
 
-        DISABLE_SHOOTER_TRIGGER.onTrue(
-                shooter.toggleDisableShooter()
-        );
+        // DISABLE_SHOOTER_TRIGGER.onTrue(
+        //         shooter.toggleDisableShooter()
+        // );
 
-        DISABLE_INDEXER_TRIGGER.onTrue(
-                indexer.toggleDisableIndexer()
-        );
+        // DISABLE_INDEXER_TRIGGER.onTrue(
+        //         indexer.toggleDisableIndexer()
+        // );
 
-        DISABLE_INTAKE_TRIGGER.onTrue(
-                intake.toggleDisableIntake()
-        );
+        // DISABLE_INTAKE_TRIGGER.onTrue(
+        //         intake.toggleDisableIntake()
+        // );
     }
 
     /**
@@ -159,26 +160,26 @@ public class SuperStructure extends SuperStructureBase {
      * allow individual mechanisms to be tested directly.
      */
     protected void configurePitBindings() {
-        Trigger fast = operatorXboxController.povUp();
+        Trigger fast = driverXboxController.povUp();
 
-        bindSpeedVariants(operatorXboxController.y(), fast, intake::deployIntake);
-        bindSpeedVariants(operatorXboxController.b(), fast, intake::closePivotOnRoller);
-        bindSpeedVariants(operatorXboxController.a(), fast, intake::openPivotOffRoller);
-        bindSpeedVariants(operatorXboxController.x(), fast, intake::deployIntakeReverse);
+        bindSpeedVariants(driverXboxController.y(), fast, intake::deployIntake);
+        bindSpeedVariants(driverXboxController.b(), fast, intake::closePivotOnRoller);
+        bindSpeedVariants(driverXboxController.a(), fast, intake::openPivotOffRoller);
+        bindSpeedVariants(driverXboxController.x(), fast, intake::deployIntakeReverse);
 
-        operatorXboxController.rightTrigger()
-                .whileTrue(shooter.shootCommand());
+        driverXboxController.rightTrigger()
+                .whileTrue(shooter.basicShootCommand());
 
-        operatorXboxController.leftTrigger()
+        driverXboxController.leftTrigger()
                 .whileTrue(shooter.disableShooterCommand());
 
-        operatorXboxController.povRight()
+        driverXboxController.povRight()
                 .whileTrue(indexer.turnOnIndexer());
 
-        operatorXboxController.povLeft()
+        driverXboxController.povLeft()
                 .whileTrue(indexer.reverseIndexer());
 
-        operatorXboxController.povDown()
+        driverXboxController.povDown()
                 .whileTrue(indexer.turnOffIndexer());
     }
 
