@@ -19,9 +19,9 @@ public class FlywheelIOReal implements FlywheelIO {
     {
         flywheelMotors = new TalonFX[4];
 
+
         flywheelMotors[0] = new TalonFX(FlywheelConstants.MOTOR_IDS[0]); // flywheelMotors[0] is the leading motor
         flywheelMotors[0].getConfigurator().apply(FlywheelConstants.getLeadConfig(FlywheelConstants.LEAD_INVERTED));
-
 
         flywheelMotors[1] = new TalonFX(FlywheelConstants.MOTOR_IDS[1]);
         flywheelMotors[1].getConfigurator().apply(FlywheelConstants.getLeadConfig(false));
@@ -29,8 +29,9 @@ public class FlywheelIOReal implements FlywheelIO {
         flywheelMotors[2] = new TalonFX(FlywheelConstants.MOTOR_IDS[2]);
         flywheelMotors[2].getConfigurator().apply(FlywheelConstants.getLeadConfig(true));
 
-        flywheelMotors[3] = new TalonFX(FlywheelConstants.MOTOR_IDS[2]);
+        flywheelMotors[3] = new TalonFX(FlywheelConstants.MOTOR_IDS[3]);
         flywheelMotors[3].getConfigurator().apply(FlywheelConstants.getLeadConfig(true));
+
         // for (int i = 1; i < flywheelMotors.length; i++){
         //     flywheelMotors[i] = new TalonFX(FlywheelConstants.MOTOR_IDS[i]);
 
@@ -58,6 +59,8 @@ public class FlywheelIOReal implements FlywheelIO {
         flywheelMotors[1].setControl(request);
         flywheelMotors[2].setControl(request);
         flywheelMotors[3].setControl(request);
+
+        Logger.recordOutput("Flywheel/targetSpinUp", mps / FlywheelConstants.FLYWHEEL_CIRCUMFERENCE);
     }
 
     @Override
@@ -75,8 +78,8 @@ public class FlywheelIOReal implements FlywheelIO {
 
     @Override
     public void stop() {
-        for (TalonFX talon : flywheelMotors){
-            talon.stopMotor();
+        for (int i = 0; i < flywheelMotors.length; i++){
+            flywheelMotors[i].stopMotor();
         }
     }
 
