@@ -134,7 +134,7 @@ public class RobotContainer {
     // driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
 
     // driverXboxController.x().whileTrue(pivotSubsystem.openPivot()).onFalse(pivotSubsystem.closePivot());
-    driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
+    // driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
 
     // Command shootingCommand = Commands.parallel(
     //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
@@ -146,25 +146,25 @@ public class RobotContainer {
     //     )
     //   );
 
-    driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
+    // driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
 
-    Command shootingCommand = Commands.parallel(
-        flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
-        hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
-        drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
-        Commands.sequence(
-          Commands.waitSeconds(2),
-          indexerSubsystem.turnOnIndexer()
-        )
-      );
+    // Command shootingCommand = Commands.parallel(
+    //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
+    //     hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
+    //     drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
+    //     Commands.sequence(
+    //       Commands.waitSeconds(2),
+    //       indexerSubsystem.turnOnIndexer()
+    //     )
+    //   );
 
-    Command disableShootingCommand = Commands.parallel(
-      flywheelSubsystem.stopCommand(),
-      hoodSubsystem.disableHoodCommand(),
-      indexerSubsystem.turnOffIndexer()
-    );
+    // Command disableShootingCommand = Commands.parallel(
+    //   flywheelSubsystem.stopCommand(),
+    //   hoodSubsystem.disableHoodCommand(),
+    //   indexerSubsystem.turnOffIndexer()
+    // );
 
-    driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
+    // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
     // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
     // driverXboxController.leftTrigger()
     //  .whileTrue(rollerSubsystem.turnOnRoller())
@@ -233,6 +233,59 @@ public class RobotContainer {
     
     // operatorXboxController = new CommandXboxController(1);
 
+  }
+
+  public void configureBindingsGood(){
+    Command normalClosed = normalStateCommand(
+      intakeCoordinator.disableIntake(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOpenOff = normalStateCommand(
+      intakeCoordinator.openPivotOffRoller(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOpenOn = normalStateCommand(
+      intakeCoordinator.deployIntake(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command normalOuttake = normalStateCommand(
+      intakeCoordinator.deployIntakeReverse(false),
+      indexerSubsystem.turnOffIndexer()
+    );
+
+    Command shootingClosed = shootingStateCommand(intakeCoordinator.closePivotOnRoller(true));
+
+    Command shootingIntake = shootingStateCommand(intakeCoordinator.deployIntake(false));
+
+    SuperStructure.getInstance().INTAKE_TRIGGER.whileTrue(normalOpenOn).onFalse(normalOpenOff);
+    SuperStructure.getInstance().OUTTAKE_TRIGGER.whileTrue(normalOuttake).onFalse(normalOpenOff);
+    SuperStructure.getInstance().CLOSE_INTAKE_TRIGGER.onTrue(normalClosed);
+    SuperStructure.getInstance().SHOOTING_TRIGGER.whileTrue(shootingClosed);
+    SuperStructure.getInstance().SHOOTING_TRIGGER.and(SuperStructure.getInstance().INTAKE_TRIGGER);
+  }
+
+  private Command shootingStateCommand(Command intakeCommand) {
+    return Commands.parallel(
+            shooterSubsystem.shootCommand(),
+            intakeCommand,
+            indexerSubsystem.turnOnIndexer().onlyWhile(SuperStructure.getInstance().SHOOTING_TRIGGER),
+            drivetrain.defenseModeCommand()
+    );
+  }
+
+  private Command normalStateCommand(
+        Command intakeCommand,
+        Command indexerCommand) {
+
+      return Commands.parallel(
+              intakeCommand,
+              indexerCommand,
+              shooterSubsystem.disableShooterCommand(),
+              drivetrain.driveCommand()
+      );
   }
 
   public CommandXboxController getDriverXboxController() {
