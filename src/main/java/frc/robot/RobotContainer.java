@@ -233,6 +233,8 @@ public class RobotContainer {
     
     // operatorXboxController = new CommandXboxController(1);
 
+    configureBindingsGood();
+
   }
 
   public void configureBindingsGood(){
