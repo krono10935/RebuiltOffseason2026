@@ -14,7 +14,7 @@ public class Constants {
     public static final boolean IS_COMP = false;
     public static final Alliance DEFAULT_ALLIANCE = Alliance.Blue;
     
-    public static final Mode simMode = Mode.REPLAY;
+    public static final Mode simMode = Mode.SIM;
     public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
     public static final CANBus rioBus = new CANBus("rio");

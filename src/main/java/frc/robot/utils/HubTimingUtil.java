@@ -7,15 +7,29 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class HubTimingUtil {
+    private final static HubTimingUtil INSTANCE = new HubTimingUtil();
+
+    public static HubTimingUtil getInstance() {
+        return INSTANCE;
+    }
+
     double time;
-    enum Shift{
-        TRANSITION_SHIFT,
-        SHIFT1,
-        SHIFT2,
-        SHIFT3,
-        SHIFT4,
-        ENDGAME,
-        UNDEFINED
+    public enum Shift {
+        TRANSITION_SHIFT(140, 130),
+        SHIFT1(130, 105),
+        SHIFT2(105, 80),
+        SHIFT3(80, 55),
+        SHIFT4(55, 30),
+        ENDGAME(30, 0),
+        UNDEFINED(-1,-1);
+
+        public final double start;
+        public final double end;
+
+        Shift(double start, double end) {
+            this.start = start;
+            this.end = end;
+        }
     }
     public Shift checkShift(double time) {
         if (130<time && time<140){
@@ -42,9 +56,15 @@ public class HubTimingUtil {
 
     }
 
-    boolean didWin=false;
+    public double getRemainingShiftTime(double time) {
+        Shift currentShift = checkShift(time);
 
-    public void checkDidWin(){
+        return currentShift.end - time;
+    }
+
+    private boolean didWin=false;
+
+    public void checkDidWin() {
         Optional<Alliance> oAlliance=DriverStation.getAlliance();
         Alliance alliance = oAlliance.orElse(Alliance.Red);
 
@@ -57,8 +77,12 @@ public class HubTimingUtil {
         else {didWin = false;}
         
     }
-    public boolean checkHubOn(double time){
 
+    public boolean getDidWin() {
+        return didWin;
+    }
+
+    public boolean checkHubOn(double time){
         Shift currentShift = checkShift(time);
         if (didWin){
             switch (currentShift){
@@ -69,6 +93,7 @@ public class HubTimingUtil {
                 
                 default: return false;
             }
+        }
         else {
             switch (currentShift){
                 case TRANSITION_SHIFT: return true;
@@ -78,9 +103,7 @@ public class HubTimingUtil {
                 
                 default: return false;
             }
-
-        }
-
         }
     }
 }
+

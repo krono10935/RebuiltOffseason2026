@@ -19,6 +19,8 @@ import com.pathplanner.lib.commands.FollowPathCommand;
 import com.revrobotics.util.StatusLogger;
 
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.RobotController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -29,6 +31,7 @@ import frc.robot.Constants.Mode;
 import frc.robot.subsystems.drivetrain.Drivetrain;
 import frc.robot.subsystems.drivetrain.DrivetrainReal;
 import frc.robot.subsystems.drivetrain.DrivetrainSysID;
+import frc.robot.utils.HubTimingUtil;
 
 public class Robot extends LoggedRobot {
 
@@ -121,7 +124,7 @@ public class Robot extends LoggedRobot {
       Logger.setReplaySource(new WPILOGReader(logPath));
       Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
   }
-
+  int i = 0;
   @Override
   public void robotPeriodic() {
     VirtualSubSystem.virtualperiodic();
@@ -136,6 +139,24 @@ public class Robot extends LoggedRobot {
 
     Logger.recordOutput("drivetrain/estimated pose", GeneralRobotState.getInstance().getEstimatedPose());
     GeneralRobotState.getInstance().getField().setRobotPose(GeneralRobotState.getInstance().getEstimatedPose());
+
+    double matchTime = DriverStation.getMatchTime();
+
+    SmartDashboard.putString("Current Shift", HubTimingUtil.getInstance().checkShift(matchTime).toString());
+    SmartDashboard.putNumber("Current Shift Remaining Time", HubTimingUtil.getInstance().getRemainingShiftTime(matchTime));
+    SmartDashboard.putNumber("Game Time", matchTime);
+    SmartDashboard.putBoolean("Won Autonomous", HubTimingUtil.getInstance().getDidWin());
+    SmartDashboard.putBoolean("Is Hub Active", HubTimingUtil.getInstance().checkHubOn(matchTime));
+    SmartDashboard.putNumber("Battery Voltage", RobotController.getBatteryVoltage());
+    SmartDashboard.putBoolean("Is Intake Open", GeneralRobotState.getHasIntakeOpened());
+    SmartDashboard.putData("Field", GeneralRobotState.getInstance().getField());
+    SmartDashboard.putNumber("Robot Angle", GeneralRobotState.getInstance().getEstimatedPose().getRotation().getDegrees());
+    SmartDashboard.putNumber("Robot Velocity X", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().vxMetersPerSecond);
+    SmartDashboard.putNumber("Robot Velocity Y", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().vyMetersPerSecond);
+    SmartDashboard.putNumber("Robot Velocity Omega", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().omegaRadiansPerSecond);
+ 
+    Logger.recordOutput("tick", i);
+    i++;
   }
 
   @Override

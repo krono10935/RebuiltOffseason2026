@@ -65,7 +65,7 @@ public class RobotContainer {
   // private final CommandXboxController operatorXboxController;
   private final RollerSubsystem rollerSubsystem;
   // private final PivotSubsystem pivotSubsystem;
-  // private final IntakeCoordinator intakeCoordinator;
+  private final IntakeCoordinator intakeCoordinator;
 
   // private final ShooterSubsystem shooterSubsystem;
   
@@ -153,7 +153,7 @@ public class RobotContainer {
         hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
         drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
         Commands.sequence(
-          Commands.waitSeconds(indexerDelay.getAsDouble()),
+          Commands.waitSeconds(2),
           indexerSubsystem.turnOnIndexer()
         )
       );
