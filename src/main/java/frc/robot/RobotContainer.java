@@ -285,7 +285,7 @@ public class RobotContainer {
       indexerSubsystem.turnOffIndexer()
     );
 
-    Command shootingClosed = shootingStateCommand(intakeCoordinator.closePivotOnRoller(true));
+    Command shootingClosed = shootingStateCommand(intakeCoordinator.closePivotOnRoller(false));
 
     Command shootingIntake = shootingStateCommand(intakeCoordinator.deployIntake(false));
 
@@ -293,14 +293,14 @@ public class RobotContainer {
     OUTTAKE_TRIGGER.whileTrue(normalOuttake).onFalse(normalOpenOff);
     CLOSE_INTAKE_TRIGGER.onTrue(normalClosed);
     SHOOTING_TRIGGER.whileTrue(shootingClosed);
-    SHOOTING_TRIGGER.and(INTAKE_TRIGGER);
+    SHOOTING_TRIGGER.and(INTAKE_TRIGGER).whileTrue(shootingIntake);
   }
 
   private Command shootingStateCommand(Command intakeCommand) {
     return Commands.parallel(
             shooterSubsystem.shootCommand(),
             intakeCommand,
-            indexerSubsystem.turnOnIndexer().onlyWhile(SuperStructure.getInstance().SHOOTING_TRIGGER),
+            indexerSubsystem.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER),
             drivetrain.defenseModeCommand()
     );
   }
