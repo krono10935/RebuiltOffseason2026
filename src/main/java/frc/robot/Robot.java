@@ -67,7 +67,7 @@ public class Robot extends LoggedRobot {
           if (Constants.simMode == Mode.REAL) {
             Logger.addDataReceiver(new NT4Publisher());
           } else {
-            replayMode();
+            Logger.addDataReceiver(new NT4Publisher());
           }
       }
      } else {
@@ -124,7 +124,7 @@ public class Robot extends LoggedRobot {
       Logger.setReplaySource(new WPILOGReader(logPath));
       Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
   }
-  int i = 0;
+
   @Override
   public void robotPeriodic() {
     VirtualSubSystem.virtualperiodic();
@@ -143,8 +143,8 @@ public class Robot extends LoggedRobot {
     double matchTime = DriverStation.getMatchTime();
 
     SmartDashboard.putString("Current Shift", HubTimingUtil.getInstance().checkShift(matchTime).toString());
-    SmartDashboard.putNumber("Current Shift Remaining Time", HubTimingUtil.getInstance().getRemainingShiftTime(matchTime));
-    SmartDashboard.putNumber("Game Time", matchTime);
+    SmartDashboard.putNumber("Current Shift Remaining Time", (int)HubTimingUtil.getInstance().getRemainingShiftTime(matchTime));
+    SmartDashboard.putNumber("Game Time", (int)matchTime);
     SmartDashboard.putBoolean("Won Autonomous", HubTimingUtil.getInstance().getDidWin());
     SmartDashboard.putBoolean("Is Hub Active", HubTimingUtil.getInstance().checkHubOn(matchTime));
     SmartDashboard.putNumber("Battery Voltage", RobotController.getBatteryVoltage());
@@ -154,9 +154,8 @@ public class Robot extends LoggedRobot {
     SmartDashboard.putNumber("Robot Velocity X", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().vxMetersPerSecond);
     SmartDashboard.putNumber("Robot Velocity Y", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().vyMetersPerSecond);
     SmartDashboard.putNumber("Robot Velocity Omega", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().omegaRadiansPerSecond);
- 
-    Logger.recordOutput("tick", i);
-    i++;
+
+    HubTimingUtil.getInstance().checkDidWin();
   }
 
   @Override

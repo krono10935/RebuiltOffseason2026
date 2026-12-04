@@ -63,7 +63,7 @@ public class RobotContainer {
 
   private final CommandXboxController driverXboxController;
   // private final CommandXboxController operatorXboxController;
-  private final RollerSubsystem rollerSubsystem;
+  // private final RollerSubsystem rollerSubsystem;
   // private final PivotSubsystem pivotSubsystem;
   private final IntakeCoordinator intakeCoordinator;
 
@@ -96,7 +96,7 @@ public class RobotContainer {
 
     // generalRobotState = GeneralRobotState.getInstance();
 
-    rollerSubsystem = new RollerSubsystem();
+    // rollerSubsystem = new RollerSubsystem();
     // pivotSubsystem = new PivotSubsystem();
 
     // flywheelSubsystem = new FlywheelSubsystem();
@@ -146,7 +146,7 @@ public class RobotContainer {
     //     )
     //   );
 
-    driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
+    // driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller()).onFalse(rollerSubsystem.turnOffRoller());
 
     Command shootingCommand = Commands.parallel(
         flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 

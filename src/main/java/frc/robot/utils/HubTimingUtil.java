@@ -59,7 +59,7 @@ public class HubTimingUtil {
     public double getRemainingShiftTime(double time) {
         Shift currentShift = checkShift(time);
 
-        return currentShift.end - time;
+        return time - currentShift.end;
     }
 
     private boolean didWin=false;
