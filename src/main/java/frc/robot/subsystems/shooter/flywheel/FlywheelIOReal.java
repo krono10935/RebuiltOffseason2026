@@ -32,15 +32,15 @@ public class FlywheelIOReal implements FlywheelIO {
         flywheelMotors[3] = new TalonFX(FlywheelConstants.MOTOR_IDS[3]);
         flywheelMotors[3].getConfigurator().apply(FlywheelConstants.getLeadConfig(true));
 
-        for (int i = 1; i < flywheelMotors.length; i++){
-            flywheelMotors[i] = new TalonFX(FlywheelConstants.MOTOR_IDS[i]);
+        // for (int i = 1; i < flywheelMotors.length; i++){
+        //     flywheelMotors[i] = new TalonFX(FlywheelConstants.MOTOR_IDS[i]);
 
-            boolean inverted = i >= flywheelMotors.length / 2; // half the motors are inverted
+        //     boolean inverted = i >= flywheelMotors.length / 2; // half the motors are inverted
 
-            flywheelMotors[i].getConfigurator().apply(FlywheelConstants.getFollowerConfig(inverted));
+        //     flywheelMotors[i].getConfigurator().apply(FlywheelConstants.getFollowerConfig(inverted));
 
-            flywheelMotors[i].setControl(new Follower(FlywheelConstants.MOTOR_IDS[0], MotorAlignmentValue.Opposed)); // TODO: understand how aligned works, we set it to inverted above this so does it align with the original or the inverted mode
-        }
+        //     flywheelMotors[i].setControl(new Follower(FlywheelConstants.MOTOR_IDS[0], MotorAlignmentValue.Opposed)); // TODO: understand how aligned works, we set it to inverted above this so does it align with the original or the inverted mode
+        // }
     }
 
 
@@ -59,6 +59,8 @@ public class FlywheelIOReal implements FlywheelIO {
         flywheelMotors[1].setControl(request);
         flywheelMotors[2].setControl(request);
         flywheelMotors[3].setControl(request);
+
+        Logger.recordOutput("Flywheel/targetSpinUp", mps / FlywheelConstants.FLYWHEEL_CIRCUMFERENCE);
     }
 
     @Override
