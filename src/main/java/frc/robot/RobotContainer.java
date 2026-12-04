@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.lang.constant.DirectMethodHandleDesc;
 
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.subsystems.indexer.IndexerSubsystem;
 import frc.robot.subsystems.intake.IntakeCoordinator;
@@ -78,6 +79,21 @@ public class RobotContainer {
   private final FlywheelSubsystem flywheelSubsystem;
   private final ShooterSubsystem shooterSubsystem;
 
+  /** Driver trigger used to enter shooting mode. */
+  public final Trigger SHOOTING_TRIGGER;
+
+  /** Driver trigger used to run the intake forward. */
+  public final Trigger INTAKE_TRIGGER;
+
+  /** Driver trigger used to run the intake and indexer in reverse. */
+  public final Trigger OUTTAKE_TRIGGER;
+
+  /** Driver button used to close the intake. */
+  public final Trigger CLOSE_INTAKE_TRIGGER;
+
+  /** Driver button used to reset the drivetrain gyro. */
+  public final Trigger RESET_GYRO_TRIGGER;
+
   // private final GeneralRobotState generalRobotState;
   
   private final DrivetrainReal drivetrain;
@@ -87,6 +103,9 @@ public class RobotContainer {
     public static RobotContainer getInstance(){
       if (instance == null){
         instance = new RobotContainer();
+        // Must run after `instance` is assigned: SuperStructure's constructor calls
+        // RobotContainer.getInstance(), which would otherwise build a second RobotContainer.
+        instance.configureBindingsGood();
       }
       return instance;
     }
@@ -96,6 +115,17 @@ public class RobotContainer {
 
     // generalRobotState = GeneralRobotState.getInstance();
 
+
+    driverXboxController = new CommandXboxController(0);
+
+    SHOOTING_TRIGGER = driverXboxController.a();
+    INTAKE_TRIGGER = driverXboxController.leftTrigger();
+    OUTTAKE_TRIGGER = driverXboxController.leftBumper();
+    CLOSE_INTAKE_TRIGGER = driverXboxController.b();
+    RESET_GYRO_TRIGGER = driverXboxController.start();
+
+
+    System.out.println("wallahi");
     rollerSubsystem = new RollerSubsystem();
     pivotSubsystem = new PivotSubsystem();
 
@@ -108,7 +138,6 @@ public class RobotContainer {
     intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
 
 
-    driverXboxController = new CommandXboxController(0);
     // intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
     // hoodSubsystem = new HoodSubsystem();
     // flywheelSubsystem = new FlywheelSubsystem();
@@ -232,12 +261,10 @@ public class RobotContainer {
 
     
     // operatorXboxController = new CommandXboxController(1);
-
-    configureBindingsGood();
-
   }
 
   public void configureBindingsGood(){
+
     Command normalClosed = normalStateCommand(
       intakeCoordinator.disableIntake(false),
       indexerSubsystem.turnOffIndexer()
@@ -262,11 +289,11 @@ public class RobotContainer {
 
     Command shootingIntake = shootingStateCommand(intakeCoordinator.deployIntake(false));
 
-    SuperStructure.getInstance().INTAKE_TRIGGER.whileTrue(normalOpenOn).onFalse(normalOpenOff);
-    SuperStructure.getInstance().OUTTAKE_TRIGGER.whileTrue(normalOuttake).onFalse(normalOpenOff);
-    SuperStructure.getInstance().CLOSE_INTAKE_TRIGGER.onTrue(normalClosed);
-    SuperStructure.getInstance().SHOOTING_TRIGGER.whileTrue(shootingClosed);
-    SuperStructure.getInstance().SHOOTING_TRIGGER.and(SuperStructure.getInstance().INTAKE_TRIGGER);
+    INTAKE_TRIGGER.whileTrue(normalOpenOn).onFalse(normalOpenOff);
+    OUTTAKE_TRIGGER.whileTrue(normalOuttake).onFalse(normalOpenOff);
+    CLOSE_INTAKE_TRIGGER.onTrue(normalClosed);
+    SHOOTING_TRIGGER.whileTrue(shootingClosed);
+    SHOOTING_TRIGGER.and(INTAKE_TRIGGER);
   }
 
   private Command shootingStateCommand(Command intakeCommand) {
