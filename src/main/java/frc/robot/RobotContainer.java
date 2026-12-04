@@ -64,8 +64,8 @@ public class RobotContainer {
   private final CommandXboxController driverXboxController;
   // private final CommandXboxController operatorXboxController;
   private final RollerSubsystem rollerSubsystem;
-  // private final PivotSubsystem pivotSubsystem;
-  // private final IntakeCoordinator intakeCoordinator;
+  private final PivotSubsystem pivotSubsystem;
+  private final IntakeCoordinator intakeCoordinator;
 
   // private final ShooterSubsystem shooterSubsystem;
   
@@ -97,24 +97,24 @@ public class RobotContainer {
     // generalRobotState = GeneralRobotState.getInstance();
 
     rollerSubsystem = new RollerSubsystem();
-    // pivotSubsystem = new PivotSubsystem();
+    pivotSubsystem = new PivotSubsystem();
 
-    // flywheelSubsystem = new FlywheelSubsystem();
-    // hoodSubsystem = new HoodSubsystem();
-    // shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
-
-    // indexerSubsystem = new IndexerSubsystem();
-
-    // intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
-
-
-    driverXboxController = new CommandXboxController(0);
-    intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
-    hoodSubsystem = new HoodSubsystem();
     flywheelSubsystem = new FlywheelSubsystem();
+    hoodSubsystem = new HoodSubsystem();
     shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
 
     indexerSubsystem = new IndexerSubsystem();
+
+    intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
+
+
+    driverXboxController = new CommandXboxController(0);
+    // intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
+    // hoodSubsystem = new HoodSubsystem();
+    // flywheelSubsystem = new FlywheelSubsystem();
+    // shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
+
+    // indexerSubsystem = new IndexerSubsystem();
 
     // rollerSubsystem = new RollerSubsystem();
   
@@ -153,7 +153,7 @@ public class RobotContainer {
         hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
         drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
         Commands.sequence(
-          Commands.waitSeconds(indexerDelay.getAsDouble()),
+          Commands.waitSeconds(2),
           indexerSubsystem.turnOnIndexer()
         )
       );
@@ -183,9 +183,9 @@ public class RobotContainer {
     //   hoodSubsystem.disableHoodCommand(),
     //   indexerSubsystem.turnOffIndexer()
     // );
-    driverXboxController.leftBumper().
-    whileTrue(intakeCoordinator.openWithHopper()).
-    onFalse(intakeCoordinator.disableIntake(false));
+    // driverXboxController.leftBumper().
+    // whileTrue(intakeCoordinator.openWithHopper()).
+    // onFalse(intakeCoordinator.disableIntake(false));
 
 
     // driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
@@ -243,21 +243,21 @@ public class RobotContainer {
   //     return operatorXboxController;
   // }
 
-  // public ShooterSubsystem getShooter(){
-  //     return shooterSubsystem;
-  // }
+  public ShooterSubsystem getShooter(){
+      return shooterSubsystem;
+  }
 
-  // public FlywheelSubsystem getFlywheel() {
-  //   return flywheelSubsystem;
-  // }
+  public FlywheelSubsystem getFlywheel() {
+    return flywheelSubsystem;
+  }
 
-  // public IndexerSubsystem getIndexer(){
-  //     return indexerSubsystem;
-  // }
+  public IndexerSubsystem getIndexer(){
+      return indexerSubsystem;
+  }
 
-  // public IntakeCoordinator getIntake(){
-  //     return intakeCoordinator;
-  // }
+  public IntakeCoordinator getIntake(){
+      return intakeCoordinator;
+  }
 
   public DrivetrainReal getDrivetrain(){
     return drivetrain;
