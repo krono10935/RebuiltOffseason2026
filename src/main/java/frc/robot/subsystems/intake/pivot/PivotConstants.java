@@ -20,7 +20,7 @@ public class PivotConstants {
     /**The port of the duty cycle encoder */
     public final static int DUTY_CYCLE_ENCODER_PORT = 1;
 
-    public final static Rotation2d ABS_ENCODER_OFFSET = Rotation2d.fromDegrees(234);
+    public final static Rotation2d ABS_ENCODER_OFFSET = Rotation2d.fromDegrees(230);
 
     /**The motors that are spinning the pivot*/
     public final static DCMotor GEAR_BOX = DCMotor.getKrakenX60(1);
@@ -28,7 +28,7 @@ public class PivotConstants {
     private static final double PIVOT_LENGTH_METERS = 0.366;
     
     /** The angle where the pivot is closed */
-    public static final Rotation2d PIVOT_CLOSE_ANGLE = Rotation2d.fromDegrees(105); // TODO: get real value from encoder measurements
+    public static final Rotation2d PIVOT_CLOSE_ANGLE = Rotation2d.fromDegrees(112); // TODO: get real value from encoder measurements
     /** The angle where the pivot is opened */
     public static final Rotation2d PIVOT_OPEN_ANGLE = Rotation2d.fromDegrees(0);// TODO: get value from encoder measurements
     /**whether we are accounting for gravity in the simulation */

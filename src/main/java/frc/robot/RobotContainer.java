@@ -63,9 +63,9 @@ public class RobotContainer {
 
   private final CommandXboxController driverXboxController;
   // private final CommandXboxController operatorXboxController;
-  private final RollerSubsystem rollerSubsystem;
-  private final PivotSubsystem pivotSubsystem;
-  // private final IntakeCoordinator intakeCoordinator;
+  // private final RollerSubsystem rollerSubsystem;
+  // private final PivotSubsystem pivotSubsystem;
+  private final IntakeCoordinator intakeCoordinator;
 
   // private final ShooterSubsystem shooterSubsystem;
   
@@ -97,7 +97,7 @@ public class RobotContainer {
     // generalRobotState = GeneralRobotState.getInstance();
 
     // rollerSubsystem = new RollerSubsystem();
-    pivotSubsystem = new PivotSubsystem();
+    // pivotSubsystem = new PivotSubsystem();
 
     // flywheelSubsystem = new FlywheelSubsystem();
     // hoodSubsystem = new HoodSubsystem();
@@ -107,14 +107,14 @@ public class RobotContainer {
 
     // intakeCoordinator = new IntakeCoordinator(pivotSubsystem, rollerSubsystem);
     driverXboxController = new CommandXboxController(0);
-
+    intakeCoordinator = new IntakeCoordinator(new PivotSubsystem(), new RollerSubsystem());
     hoodSubsystem = new HoodSubsystem();
     flywheelSubsystem = new FlywheelSubsystem();
     shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
 
     indexerSubsystem = new IndexerSubsystem();
 
-    rollerSubsystem = new RollerSubsystem();
+    // rollerSubsystem = new RollerSubsystem();
   
     vision = new Vision(GeneralRobotState.getInstance()::addVisionMeasurement, GeneralRobotState.getInstance()::getEstimatedPose);
     
@@ -134,25 +134,21 @@ public class RobotContainer {
     // driverXboxController.x().whileTrue(pivotSubsystem.openPivot()).onFalse(pivotSubsystem.closePivot());
     driverXboxController.y().onTrue(drivetrain.resetGyroCommand().ignoringDisable(true));
 
-    LoggedNetworkNumber flywheelSpeed = new LoggedNetworkNumber("ShooterTweak/FlywheelSpeed", 20);
-    LoggedNetworkNumber hoodAngle = new LoggedNetworkNumber("ShooterTweak/HoodAngle", 15);
-    LoggedNetworkNumber indexerDelay = new LoggedNetworkNumber("ShooterTweak/IndexerDelaySeconds", 1);
+    // Command shootingCommand = Commands.parallel(
+    //     flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
+    //     hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
+    //     drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
+    //     Commands.sequence(
+    //       Commands.waitSeconds(indexerDelay.getAsDouble()),
+    //       indexerSubsystem.turnOnIndexer()
+    //     )
+    //   );
 
-    Command shootingCommand = Commands.parallel(
-        flywheelSubsystem.spinUpCommand(() -> shooterSubsystem.getParams().flywheelSpeed()), 
-        hoodSubsystem.setAngleCommand(() -> shooterSubsystem.getParams().hoodAngle()),
-        drivetrain.driveAndHomeToAngleSupplier(() -> shooterSubsystem.getParams().robotAngle()),
-        Commands.sequence(
-          Commands.waitSeconds(indexerDelay.getAsDouble()),
-          indexerSubsystem.turnOnIndexer()
-        )
-      );
-
-    Command disableShootingCommand = Commands.parallel(
-      flywheelSubsystem.stopCommand(),
-      hoodSubsystem.disableHoodCommand(),
-      indexerSubsystem.turnOffIndexer()
-    );
+    // Command disableShootingCommand = Commands.parallel(
+    //   flywheelSubsystem.stopCommand(),
+    //   hoodSubsystem.disableHoodCommand(),
+    //   indexerSubsystem.turnOffIndexer()
+    // );
 
     // driverXboxController.rightBumper().whileTrue(shootingCommand).onFalse(disableShootingCommand);
     // driverXboxController.b().whileTrue(pivotSubsystem.closePivotSlow()).whileFalse(pivotSubsystem.openPivot());
@@ -172,8 +168,13 @@ public class RobotContainer {
     //   hoodSubsystem.disableHoodCommand(),
     //   indexerSubsystem.turnOffIndexer()
     // );
+    driverXboxController.leftBumper().
+    whileTrue(intakeCoordinator.openWithHopper()).
+    onFalse(intakeCoordinator.disableIntake(false));
 
-    // driverXboxController.rightBumper().whileTrue(rBumperCommand).onFalse(rBumperCommandOff);
+    driverXboxController.rightBumper().
+    whileTrue(intakeCoordinator.openPivotOffRoller(false)).
+    onFalse(intakeCoordinator.disableIntake(false));
     // driverXboxController.b().whileTrue(rollerSubsystem.turnOnRoller())
     // .onFalse(rollerSubsystem.turnOffRoller());
 

@@ -3,6 +3,7 @@ package frc.robot.subsystems.intake.pivot;
 import edu.wpi.first.wpilibj.simulation.DutyCycleEncoderSim;
 import org.littletonrobotics.junction.Logger;
 
+import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -57,6 +58,11 @@ public class PivotIOSim implements PivotIO {
         motorSim.setRotorVelocity(
             UnitConversions.radiansPerSecondToRotationsPerSecond(pivotSim.getVelocityRadPerSec() * PivotConstants.MOTOR_TO_ARM_RATIO)
         );
+    }
+
+    @Override
+    public void setDutyCycle(double dutyCycle) {
+        motor.setControl(new DutyCycleOut(dutyCycle));
     }
 
     @Override
