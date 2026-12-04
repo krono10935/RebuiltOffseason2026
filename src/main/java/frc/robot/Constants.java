@@ -13,8 +13,8 @@ public class Constants {
     public static final ChassisType CHASSIS_TYPE = ChassisType.COMPBOT;
     public static final boolean IS_COMP = false;
     public static final Alliance DEFAULT_ALLIANCE = Alliance.Blue;
-    public static final Mode simMode = Mode.REAL;
-
+    
+    public static final Mode simMode = Mode.SIM;
     public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
     public static final CANBus rioBus = new CANBus("rio");
