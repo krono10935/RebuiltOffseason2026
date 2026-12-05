@@ -17,9 +17,9 @@ public enum ChassisType {
             new PathConstraints(0,0,0,0))),
     COMPBOT( new ChassisConstants(
             SwerveModulesMK5.getConstants(),
-            new ChassisSpeedConfig(1,10),
+            new ChassisSpeedConfig(1,3.9),
             SwerveModulesMK5.getGenericConf(),
-            new PPChassisConfig(new PIDConstants(25, 0.3,0.2),new PIDConstants(25,0.1,0.0)),14,
+            new PPChassisConfig(new PIDConstants(3, 0.3,0.2),new PIDConstants(0,0.0,0.0)),14,
             new PathConstraints(4.5,16,10,10)));
 
     public final ChassisConstants constants;

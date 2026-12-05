@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.0,
-        "y": 7.0
+        "x": 2.0,
+        "y": 4.57515110544159
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 5.0,
-        "y": 7.0
+        "x": 2.0,
+        "y": 3.0
       },
       "prevControl": {
-        "x": 4.75,
-        "y": 7.0
+        "x": 2.0,
+        "y": 3.25
       },
       "nextControl": null,
       "isLocked": false,
@@ -41,8 +41,8 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
-    "rotation": 0.0
+    "velocity": 0.01,
+    "rotation": 180.0
   },
   "reversed": false,
   "folder": null,
