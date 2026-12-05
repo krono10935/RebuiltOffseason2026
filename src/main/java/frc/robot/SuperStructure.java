@@ -115,7 +115,7 @@ public class SuperStructure extends SuperStructureBase {
                 intake.haltAllIntakeCommand()
         );
 
-        SHOOTING_TRIGGER = driverXboxController.a();
+        SHOOTING_TRIGGER = driverXboxController.rightBumper();
         INTAKE_TRIGGER = driverXboxController.leftTrigger();
         OUTTAKE_TRIGGER = driverXboxController.leftBumper();
         CLOSE_INTAKE_TRIGGER = driverXboxController.b();

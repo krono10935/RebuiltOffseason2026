@@ -155,10 +155,6 @@ public class RobotContainer {
 
     drivetrain.setDefaultCommand(drivetrain.driveCommand());
 
-    driverXboxController.a().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kForward));
-    driverXboxController.b().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kReverse));
-    driverXboxController.y().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kForward));
-    driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
 
 
     // driverXboxController.a().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kForward));
@@ -405,6 +401,8 @@ public class RobotContainer {
     //   shooterSubsystem.shootCommand(),
     //   intakeCoordinator.disableIntake(true),
     //   indexerSubsystem.turnOnIndexer()
+
+
     // ));
 
     // NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !generalRobotState.hasBalls()));

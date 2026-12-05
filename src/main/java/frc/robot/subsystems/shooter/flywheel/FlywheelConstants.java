@@ -89,13 +89,13 @@ public class FlywheelConstants {
         config.Slot1.kI = 0.0;
         config.Slot1.kD = 0.0;
 
-        config.Slot1.kV = 0.17307;
-        config.Slot1.kS = 0.10019;
+        config.Slot1.kV = 0.17936;
+        config.Slot1.kS = 0.0035949;
         
         // current limits
 
         config.CurrentLimits.StatorCurrentLimit = 90;
-        config.CurrentLimits.SupplyCurrentLimit = 60;
+        config.CurrentLimits.SupplyCurrentLimit = 55;
 
         config.CurrentLimits.StatorCurrentLimitEnable = true;
         config.CurrentLimits.SupplyCurrentLimitEnable = true;
