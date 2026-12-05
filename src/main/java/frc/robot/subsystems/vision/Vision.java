@@ -22,6 +22,7 @@ import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.lib.subsystem.VirtualSubSystem;
+import frc.robot.Constants;
 import frc.robot.subsystems.vision.VisionConstants.CamerasConstants;
 import frc.robot.subsystems.vision.VisionConstants.StdDevsFactors;
 import frc.robot.subsystems.vision.VisionConstants.PipelineModes;
@@ -82,6 +83,10 @@ public class Vision extends VirtualSubSystem {
       return new VisionCamera(new VisionIOPhotonSim(constants, lastPoseSupplier), constants.CAMERA_NAME, constants);
     }
 
+    public static VisionCamera fromReplay(CamerasConstants constants, Supplier<Pose2d> lastPoseSupplier) {
+      return new VisionCamera(new VisionIOReplay(constants, lastPoseSupplier), constants.CAMERA_NAME, constants);
+    }
+
     /**
      * Updates camera inputs and logs them using AdvantageKit.
      */
@@ -108,9 +113,11 @@ public class Vision extends VirtualSubSystem {
       cameras = new HashMap<>();
 
       for(CamerasConstants camera : CamerasConstants.values()){
-        var instance = RobotBase.isReal() ? 
-            VisionCamera.fromPhoton(camera, lastPoseSupplier) :
-            VisionCamera.fromPhotonSim(camera, lastPoseSupplier);
+        var instance  = switch(Constants.currentMode) {
+          case SIM -> VisionCamera.fromPhotonSim(camera, lastPoseSupplier);
+          case REAL -> VisionCamera.fromPhoton(camera, lastPoseSupplier);
+          case REPLAY -> VisionCamera.fromReplay(camera, lastPoseSupplier);
+        };
       
         cameras.put(camera, instance);
 

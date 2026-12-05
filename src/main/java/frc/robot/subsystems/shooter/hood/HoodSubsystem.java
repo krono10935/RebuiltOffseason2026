@@ -17,6 +17,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.lib.math.IsNear;
 import frc.lib.statemachine.StateMachine;
 import frc.lib.statemachine.StateMachine.State;
+import frc.robot.Constants;
+import frc.robot.Constants.Mode;
 
 public class HoodSubsystem extends SubsystemBase {
 
@@ -26,7 +28,12 @@ public class HoodSubsystem extends SubsystemBase {
 
   /** Creates a new HoodSubsystem. */
   public HoodSubsystem() {
-    io = RobotBase.isReal() ? new HoodIOReal() : new HoodIOSim();
+    io = switch(Constants.currentMode) {
+      case SIM -> new HoodIOSim();
+      case REAL -> new HoodIOReal();
+      case REPLAY -> new HoodIOReplay();
+    };
+    
     inputs = new HoodInputsAutoLogged();
 
   }

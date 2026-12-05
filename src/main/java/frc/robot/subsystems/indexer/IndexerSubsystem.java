@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
 
 public class IndexerSubsystem extends SubsystemBase {
 
@@ -19,8 +20,11 @@ public class IndexerSubsystem extends SubsystemBase {
   
   /** Creates a new Indexer. */
   public IndexerSubsystem() {
-    io = RobotBase.isReal() ? new IndexerIOCTRE() : new IndexerIOSim();
-
+    io = switch(Constants.currentMode) {
+        case SIM -> new IndexerIOSim();
+        case REAL -> new IndexerIOCTRE();
+        case REPLAY -> new IndexerIOReplay();
+    };
     inputs = new IndexerInputsAutoLogged();
   }
 

@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.lib.statemachine.StateMachine.StateName;
+import frc.robot.Constants;
 
 public class RollerSubsystem extends SubsystemBase {
 
@@ -65,7 +66,11 @@ public class RollerSubsystem extends SubsystemBase {
     //Create a new RollerSubsystem
     public RollerSubsystem(){
         inputs = new RollerInputsAutoLogged();
-        io = RobotBase.isReal() ? new RollerIORev() : new RollerIOSim();
+        io = switch(Constants.currentMode) {
+            case SIM -> new RollerIOSim();
+            case REAL -> new RollerIORev();
+            case REPLAY -> new RollerIOReplay();
+        };
     }
 
     @Override
