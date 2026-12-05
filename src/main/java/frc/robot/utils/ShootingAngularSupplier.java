@@ -1,11 +1,17 @@
 package frc.robot.utils;
 
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+
+import org.littletonrobotics.junction.AutoLogOutput;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import frc.robot.FieldConstants;
 import frc.robot.GeneralRobotState;
+import frc.robot.FieldConstants.LeftBump;
+import frc.robot.FieldConstants.RightBump;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 
 public class ShootingAngularSupplier implements Supplier<Rotation2d>{
@@ -18,23 +24,40 @@ public class ShootingAngularSupplier implements Supplier<Rotation2d>{
 
     @Override
     public Rotation2d get() {
+        
+
+        if (isDelivery()){
+            return getDelivery();
+        } else {
+            return getHub();
+        }
+    }
+
+    @AutoLogOutput
+    public boolean isDelivery(){
         Pose2d robotPose = GeneralRobotState.getInstance().getEstimatedPose();
         double x = robotPose.getX();
 
-        if (FieldConstants.blueLineMeters < x && x < FieldConstants.redLineMeters){
-            return getDelivery(robotPose);
-        } else {
-            return getHub(robotPose);
-        }
+        return FieldConstants.blueLineMeters < x && x < FieldConstants.redLineMeters;
     }
                   
-    private Rotation2d getHub(Pose2d robotPose) {
-
-
+    private Rotation2d getHub() {
+        return shooter.getParams().robotAngle();
     }
-            
-    private Rotation2d getDelivery(Pose2d robotPose) {
         
+    @AutoLogOutput
+    private Rotation2d getDelivery() {
+        Pose2d robotPose = GeneralRobotState.getInstance().getEstimatedPose();
+        
+        if (robotPose.getY() < FieldConstants.fieldWidth / 2){
+            return calculateRobotAngleToPosition(RightBump.center, robotPose);
+        } else {
+            return calculateRobotAngleToPosition(LeftBump.center, robotPose);
+        }
     }
 
-g}
+    private Rotation2d calculateRobotAngleToPosition(Translation2d translation, Pose2d robotPose){
+        return translation.minus(robotPose.getTranslation()).getAngle();
+    }
+
+}
