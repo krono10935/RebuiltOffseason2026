@@ -391,17 +391,19 @@ public class RobotContainer {
    */
   public LoggedDashboardChooser<Command> registerNamedCommand() {
       
-    // NamedCommands.registerCommand("deployIntake", intakeCoordinator.deployIntake(false));
+     NamedCommands.registerCommand("deployIntake", intakeCoordinator.deployIntake(false));
 
-    // NamedCommands.registerCommand("openPivotOffRoller", intakeCoordinator.openPivotOffRoller(false));
+     NamedCommands.registerCommand("openPivotOffRoller", intakeCoordinator.openPivotOffRoller(false));
 
-    // NamedCommands.registerCommand("ShootAndAim", Commands.parallel(
-    //   shooterSubsystem.shootCommand(),
-    //   intakeCoordinator.disableIntake(true),
-    //   indexerSubsystem.turnOnIndexer()
-    // ));
+     NamedCommands.registerCommand("ShootAndAim", Commands.parallel(
+       shooterSubsystem.shootCommand(),
+       intakeCoordinator.disableIntake(true),
+       indexerSubsystem.turnOnIndexer()
+     ));
 
-    // NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !generalRobotState.hasBalls()));
+     NamedCommands.registerCommand("OpenIntakeHopper", intakeCoordinator.openWithHopper());
+
+     NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !GeneralRobotState.getInstance().hasBalls()));
     
     LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("Auto", AutoBuilder.buildAutoChooser());
     autoChooser.onChange(this::displayChosenAuto);

@@ -20,7 +20,7 @@ public class RollerIORev implements RollerIO {
     motorTwo = new SparkMax(RollerConstants.MOTOR_TWO_CANID, MotorType.kBrushless);
 
     motorOne.configure(RollerConstants.getLeadConfig(), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    motorTwo.configure(RollerConstants.getFollowerConfig(), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    motorTwo.configure(RollerConstants.getLeadConfig().inverted(true), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }
 
 
@@ -28,11 +28,13 @@ public class RollerIORev implements RollerIO {
   @Override
   public void setDutyCycle(double dutyCycle) {
     motorOne.getClosedLoopController().setSetpoint(dutyCycle, ControlType.kDutyCycle);
+    motorTwo.getClosedLoopController().setSetpoint(dutyCycle, ControlType.kDutyCycle);
   }
 
   @Override
   public void stop() {
     motorOne.stopMotor();
+    motorTwo.stopMotor();
   }
 
   @Override

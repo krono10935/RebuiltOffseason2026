@@ -1,0 +1,116 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.5623578595317724,
+        "y": 7.312750836120402
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.513770903010033,
+        "y": 5.171580267558529
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.347859531772575,
+        "y": 1.3732023411371244
+      },
+      "prevControl": {
+        "x": 0.4534323407726606,
+        "y": 1.8204159366370827
+      },
+      "nextControl": {
+        "x": 2.301120401337792,
+        "y": 0.8965719063545146
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.1077257525083617,
+        "y": 1.483193979933111
+      },
+      "prevControl": {
+        "x": 2.7557525083612053,
+        "y": 1.0358946488294318
+      },
+      "nextControl": {
+        "x": 3.3630099653444323,
+        "y": 1.8076176670789519
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.5018478260869568,
+        "y": 7.085434782608696
+      },
+      "prevControl": {
+        "x": 2.414092809364549,
+        "y": 4.553793896321071
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 2.5305343511450378,
+      "rotationDegrees": 90.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0.15498763396537463,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 1.1,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [
+    {
+      "fieldPosition": {
+        "x": 4.635,
+        "y": 4.03
+      },
+      "rotationOffset": 0.0,
+      "minWaypointRelativePos": 0.4253915910964525,
+      "maxWaypointRelativePos": 0.75,
+      "name": "Point Towards Zone"
+    }
+  ],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
