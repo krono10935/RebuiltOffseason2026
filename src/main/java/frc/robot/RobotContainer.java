@@ -155,8 +155,6 @@ public class RobotContainer {
 
     drivetrain.setDefaultCommand(drivetrain.driveCommand());
 
-    driverXboxController.x().whileTrue(Commands.run(() -> drivetrain.driveVoltage(12), drivetrain));
-
     // driverXboxController.a().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kForward));
     // driverXboxController.b().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kReverse));
     // driverXboxController.y().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kForward));
