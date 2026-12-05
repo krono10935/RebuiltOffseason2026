@@ -1,6 +1,7 @@
 package frc.robot.subsystems.shooter.hood;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
@@ -29,9 +30,10 @@ public class HoodIOReal implements HoodIO {
     private final SparkMax hoodMotor;
 
     private final DutyCycleEncoder absoluteEncoder;
-    private final double realPositionOffsetRot = 0.272;
+    private final LoggedNetworkNumber realPositionOffsetRot = 
+        new LoggedNetworkNumber("HoodSubsystem/realPositionOffsetRot",0.102);
 
-    double setpoint = 0 ;
+    private double setpoint = 0 ;
 
     PIDController controller = new PIDController(360, 0,  0);
     public HoodIOReal()
@@ -53,7 +55,7 @@ public class HoodIOReal implements HoodIO {
     }
     // BLACK MAGIC!!!! NO ONE BUT CLAUDE CAN TOUCH
     private double getHoodPosition(){
-        return MathUtil.inputModulus(absoluteEncoder.get() - realPositionOffsetRot, -0.022 , -0.022+1); 
+        return MathUtil.inputModulus(absoluteEncoder.get() - realPositionOffsetRot.get(), -0.022 , -0.022+1); 
     }
 
     /**
@@ -99,7 +101,8 @@ public class HoodIOReal implements HoodIO {
         //inputs.currentAngle = Rotation2d.fromRotations(absoluteEncoderToEncoderPosition() - realPositionOffsetRot); // TODO: make sure it's an absolute encoder
         inputs.currentAngle = Rotation2d.fromRotations(getHoodPosition()/8.0);
         Logger.recordOutput("good", absoluteEncoder.get());
-        inputs.isAtGoal = IsNear.isNear(inputs.currentAngle, Rotation2d.fromRotations(hoodMotor.getClosedLoopController().getSetpoint()), HoodConstants.DEGREE_TOLERANCE);
+        // inputs.isAtGoal = IsNear.isNear(inputs.currentAngle, Rotation2d.fromRotations(hoodMotor.getClosedLoopController().getSetpoint()), HoodConstants.DEGREE_TOLERANCE);
+        inputs.isAtGoal = IsNear.isNear(getHoodPosition() / 8.0, setpoint, HoodConstants.ANGLE_TOLERANCE.getRotations());
 
         resetEncoder();
         if (state != HoodState.DISABLED){

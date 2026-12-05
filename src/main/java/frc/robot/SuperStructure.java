@@ -237,8 +237,8 @@ public class SuperStructure extends SuperStructureBase {
         return Commands.parallel(
                 shooter.shootCommand(),
                 intakeCommand,
-                indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER),
-                drivetrain.defenseModeCommand()
+                Commands.waitUntil(shooter.isReadyToShoot()).andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
+                drivetrain.driveAndHomeToAngleSupplier(() -> shooter.getParams().robotAngle()).andThen(drivetrain.defenseModeCommand())
         );
     }
 

@@ -94,7 +94,7 @@ public class IndexerSubsystem extends SubsystemBase {
     return Commands.run(
       this::spinBackward,
       this
-    );
+    ).finallyDo(this::stop);
   }
 
 
@@ -106,7 +106,7 @@ public class IndexerSubsystem extends SubsystemBase {
     return Commands.run(
       this::spinForward,
       this
-    );
+    ).finallyDo(this::stop);
   }
 
   public Command toggleDisableIndexer() {return Commands.runOnce(()-> {

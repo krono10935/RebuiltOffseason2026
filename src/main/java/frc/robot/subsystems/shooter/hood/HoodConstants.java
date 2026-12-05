@@ -22,13 +22,13 @@ public class HoodConstants {
     public static final int ABSOLUTE_ENCODER_PORT = 0; // TODO: change to correct roborio port
 
     /** how much we are willing to tolerate differences between set PID angle the and actual angle */
-    public static final Rotation2d DEGREE_TOLERANCE = Rotation2d.fromDegrees(0.75); // TODO: tweak
+    public static final Rotation2d ANGLE_TOLERANCE = Rotation2d.fromDegrees(0.75); // TODO: tweak
 
     /** gear ratio between absolute encoder and the hood */
     public static final double ABSOLUTE_ENCODER_TO_HOOD_RATIO = 43.0/343.0 ;
 
     /** gear ratio between motor and hood */
-    public static final double MOTOR_TO_MECHANISM_RATIO = 22.5;
+    public static final double MOTOR_TO_MECHANISM_RATIO = 22.5; // not updated
 
     /** unit conversion between the absolute encoder's position and the encoder's position (same as motor position) */
     public static final double ABSOLUTE_ENCODER_TO_ENCODER_POS = MOTOR_TO_MECHANISM_RATIO / ABSOLUTE_ENCODER_TO_HOOD_RATIO;

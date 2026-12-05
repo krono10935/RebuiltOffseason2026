@@ -9,6 +9,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -90,7 +91,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
         // create the custom commands for the custom parameters
         Command setAngleCommand =  hood.setAngleCommand (() -> params.hoodAngle());
-        Command holdAngleCommand = hood.holdAngleCommand(() -> params.hoodAngle());
+        Command holdAngleCommand = hood.setAngleCommand(() -> params.hoodAngle());
 
         // initiate set and hold angle states
         State setAngleState =  setHoodAngleStateMachine.addState(setAngleCommand,  ShooterConstants.SET_ANGLE_STATE_NAME);
@@ -107,7 +108,7 @@ public class ShooterSubsystem extends SubsystemBase {
         
         // create the custom commands for the custom parameters
         Command setSpeedCommand =  flywheel.spinUpCommand   (() -> params.flywheelSpeed());
-        Command holdSpeedCommand = flywheel.holdSpeedCommand(() -> params.flywheelSpeed());
+        Command holdSpeedCommand = flywheel.spinUpCommand(() -> params.flywheelSpeed());
         
         // initiate set and hold speed states
         State setSpeedState =  setFlywheelSpeedStateMachine.addState(setSpeedCommand,  ShooterConstants.SET_SPEED_STATE_NAME);
@@ -117,12 +118,15 @@ public class ShooterSubsystem extends SubsystemBase {
         setFlywheelSpeedStateMachine.setInitialState(setSpeedState);
 
         // set the state to the hold speed state (slower, more accurate PID) when the flywheel is close enough to the goal
-        setSpeedState.switchTo(holdSpeedState).when(flywheel::isAtGoal); 
+        setSpeedState.switchTo(holdSpeedState).when(flywheel::isAtGoal);
+
+        Command setFlywheelSpeedStateMachineCommand = setFlywheelSpeedStateMachine.finallyDo(flywheel::stop);
+        Command setHoodAngleStateMachineCommand = setHoodAngleStateMachine.finallyDo(() -> CommandScheduler.getInstance().schedule(hood.disableHoodCommand()));
 
         // create a custom command that runs both the flywheel speed's command and the hood angle's command
         Command setHoodAndFlywheelCommand = Commands.parallel(
-            setHoodAngleStateMachine,
-            setFlywheelSpeedStateMachine
+            setHoodAngleStateMachineCommand,
+            setFlywheelSpeedStateMachineCommand
             ).withName("SetHoodAndFlywheelCommand");
 
         setHoodAndFlywheelCommand.addRequirements(this);
@@ -151,7 +155,7 @@ public class ShooterSubsystem extends SubsystemBase {
     * @return if the shooter is ready to shoot
     */
     public Trigger isReadyToShoot(){
-        return new Trigger(()-> flywheel.isAtGoal() && hood.isAtGoal() && GeneralRobotState.getHasIntakeOpened());
+        return new Trigger(()-> flywheel.isAtGoal() && hood.isAtGoal());
     }
 
     /**

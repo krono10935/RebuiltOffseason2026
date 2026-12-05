@@ -105,7 +105,6 @@ public class RobotContainer {
         instance = new RobotContainer();
         // Must run after `instance` is assigned: SuperStructure's constructor calls
         // RobotContainer.getInstance(), which would otherwise build a second RobotContainer.
-        instance.configureBindingsGood();
       }
       return instance;
     }
@@ -125,7 +124,6 @@ public class RobotContainer {
     RESET_GYRO_TRIGGER = driverXboxController.start();
 
 
-    System.out.println("wallahi");
     rollerSubsystem = new RollerSubsystem();
     pivotSubsystem = new PivotSubsystem();
 
@@ -261,6 +259,11 @@ public class RobotContainer {
 
     
     // operatorXboxController = new CommandXboxController(1);
+
+    // driverXboxController.a().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kForward));
+    // driverXboxController.b().whileTrue(flywheelSubsystem.sysIdDynamicSpin(Direction.kReverse));
+    // driverXboxController.y().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kForward));
+    // driverXboxController.x().whileTrue(flywheelSubsystem.sysIdQuasistaticSpin(Direction.kReverse));
   }
 
   public void configureBindingsGood(){

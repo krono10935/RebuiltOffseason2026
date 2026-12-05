@@ -3,6 +3,7 @@ package frc.robot.subsystems.intake;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.FunctionalCommand;
 import frc.lib.statemachine.StateMachine;
 import frc.lib.statemachine.StateMachine.State;
 import frc.robot.subsystems.intake.pivot.PivotSubsystem;
@@ -153,5 +154,9 @@ public class IntakeCoordinator {
 
     public Command haltAllIntakeCommand(){
         return pivot.stopPivot().alongWith(roller.turnOffRoller());
+    }
+
+    public Command idle(){
+        return pivot.idle().alongWith(roller.idle());
     }
 }

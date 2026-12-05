@@ -17,6 +17,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.lib.math.IsNear;
 import frc.lib.statemachine.StateMachine;
 import frc.lib.statemachine.StateMachine.State;
+import frc.robot.Constants;
+import frc.robot.Constants.Mode;
 
 public class HoodSubsystem extends SubsystemBase {
 
@@ -26,7 +28,12 @@ public class HoodSubsystem extends SubsystemBase {
 
   /** Creates a new HoodSubsystem. */
   public HoodSubsystem() {
-    io = RobotBase.isReal() ? new HoodIOReal() : new HoodIOSim();
+    switch (Constants.currentMode) {
+      case REAL -> io = new HoodIOReal();
+      case SIM -> io = new HoodIOSim();
+      case REPLAY -> io = new HoodIO.HoodIOReplay();
+      default -> io = new HoodIOReal();
+    }
     inputs = new HoodInputsAutoLogged();
 
   }
@@ -67,7 +74,7 @@ public class HoodSubsystem extends SubsystemBase {
    * @return whether the hood is closed (within tolerance)
    */
   public boolean isHoodClosed(){
-    return IsNear.isNear(inputs.currentAngle, HoodConstants.HOOD_CLOSE_ANGLE, HoodConstants.DEGREE_TOLERANCE);
+    return IsNear.isNear(inputs.currentAngle, HoodConstants.HOOD_CLOSE_ANGLE, HoodConstants.ANGLE_TOLERANCE);
   }
 
   @Override

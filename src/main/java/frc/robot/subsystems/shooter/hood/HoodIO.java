@@ -39,4 +39,33 @@ public interface HoodIO {
      * @param inputs the reference to the input object to update
      */
     void updateInputs(HoodInputs inputs);
+
+    public class HoodIOReplay implements HoodIO {
+
+        @Override
+        public void setAngle(Rotation2d angle) {
+            
+        }
+
+        @Override
+        public void holdAngle(Rotation2d angle) {
+
+        }
+
+        @Override
+        public void resetPIDController() {
+
+        }
+
+        @Override
+        public void stop() {
+
+        }
+
+        @Override
+        public void updateInputs(HoodInputs inputs) {
+
+        }
+        
+    }
 }

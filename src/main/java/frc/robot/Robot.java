@@ -64,7 +64,7 @@ public class Robot extends LoggedRobot {
           Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
           Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
       } else {
-          if (Constants.simMode == Mode.REAL) {
+          if (Constants.simMode == Mode.SIM) {
             Logger.addDataReceiver(new NT4Publisher());
           } else {
             Logger.addDataReceiver(new NT4Publisher());
@@ -212,10 +212,10 @@ public class Robot extends LoggedRobot {
       m_autonomousCommand.cancel();
     }
 
-    // m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
+    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
 
     if (m_teleopSuperStructre != null) {
-      // CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
+      CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
     }
   }
 
