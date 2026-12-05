@@ -13,6 +13,7 @@ import frc.robot.subsystems.drivetrain.DrivetrainReal;
 import frc.robot.subsystems.indexer.IndexerSubsystem;
 import frc.robot.subsystems.intake.IntakeCoordinator;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.utils.ShootingAngularSupplier;
 
 import java.util.function.Function;
 
@@ -68,6 +69,8 @@ public class SuperStructure extends SuperStructureBase {
     /** Drivetrain controlled by the SuperStructure. */
     private final DrivetrainReal drivetrain;
 
+    private final ShootingAngularSupplier shootingAngularSupplier;
+
     /** Singleton instance of the SuperStructure. */
     private static SuperStructure instance = null;
 
@@ -103,6 +106,7 @@ public class SuperStructure extends SuperStructureBase {
         shooter = RobotContainer.getInstance().getShooter();
         indexer = RobotContainer.getInstance().getIndexer();
         intake = RobotContainer.getInstance().getIntake();
+        shootingAngularSupplier = new ShootingAngularSupplier(shooter);
 
         disabledAllCommand = Commands.parallel(
                 shooter.disableShooterCommand(), 
@@ -238,7 +242,11 @@ public class SuperStructure extends SuperStructureBase {
                 shooter.shootCommand(),
                 intakeCommand,
                 Commands.waitUntil(shooter.isReadyToShoot()).andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
-                drivetrain.driveAndHomeToAngleSupplier(() -> shooter.getParams().robotAngle()).andThen(drivetrain.defenseModeCommand())
+                drivetrain.driveAndHomeToAngleSupplier(shootingAngularSupplier).andThen(
+                                drivetrain.defenseModeCommand()
+                                .unless(() -> shootingAngularSupplier.isDelivery()
+                        )
+                )
         );
     }
 

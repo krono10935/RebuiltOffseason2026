@@ -13,6 +13,9 @@ public class FieldConstants {
     public static final double fieldLength = field.getFieldLength();
     public static final double fieldWidth = field.getFieldWidth();
 
+    public static final double blueLineMeters = 4.625;
+    public static final double redLineMeters = 11.91;
+
 
     public static class Hub {
 
@@ -69,4 +72,47 @@ public class FieldConstants {
         public static final Pose2d leftFace =
             AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded).getTagPose(21).get().toPose2d();
   }
+
+  /** Left Bump related constants */
+    public static class LeftBump {
+
+        // Dimensions
+        public static final double width = UnitConversions.inchesToMeters(73.0);
+        public static final double height = UnitConversions.inchesToMeters(6.513);
+        public static final double depth = UnitConversions.inchesToMeters(44.4);
+
+        // Relevant reference points on alliance side
+        public static final Translation2d nearLeftCorner =
+                Hub.nearLeftCorner.plus(new Translation2d(0.0, width));
+        public static final Translation2d nearRightCorner = Hub.nearLeftCorner;
+
+        public static final Translation2d center = Hub.nearLeftCorner
+            .plus(new Translation2d(depth / 2, width / 2));
+
+        public static final Translation2d farLeftCorner =
+                Hub.farLeftCorner.plus(new Translation2d(0.0, width));
+        public static final Translation2d farRightCorner = Hub.farLeftCorner;
+
+    }
+
+    /** Right Bump related constants */
+    public static class RightBump {
+        // Dimensions
+        public static final double width = UnitConversions.inchesToMeters(73.0);
+        public static final double height = UnitConversions.inchesToMeters(6.513);
+        public static final double depth = UnitConversions.inchesToMeters(44.4);
+
+        // Relevant reference points on alliance side
+        public static final Translation2d nearLeftCorner = Hub.nearRightCorner;
+        public static final Translation2d nearRightCorner =
+                Hub.nearRightCorner.minus(new Translation2d(0.0, width));
+
+        public static final Translation2d center = Hub.farRightCorner
+            .minus(new Translation2d(depth / 2, width / 2));
+
+        public static final Translation2d farLeftCorner = Hub.farRightCorner;
+        public static final Translation2d farRightCorner =
+                Hub.farRightCorner.minus(new Translation2d(0.0, width));
+    }
+
 }
