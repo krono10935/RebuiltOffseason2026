@@ -13,6 +13,9 @@ public class FieldConstants {
     public static final double fieldLength = field.getFieldLength();
     public static final double fieldWidth = field.getFieldWidth();
 
+    public static final double blueLineMeters = 4.625;
+    public static final double redLineMeters = 11.91;
+
 
     public static class Hub {
 
