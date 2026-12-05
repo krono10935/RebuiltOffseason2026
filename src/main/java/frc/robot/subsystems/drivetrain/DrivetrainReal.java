@@ -36,6 +36,7 @@ public class DrivetrainReal extends Drivetrain {
     @AutoLog
     public static class DrivetrainInputs {
         public ChassisSpeeds speeds = new ChassisSpeeds();
+        public double speed = 0;
         public SwerveModuleState[] moduleStates = new SwerveModuleState[4];
         public SwerveModulePosition[] modulePositions = new SwerveModulePosition[4];
     }

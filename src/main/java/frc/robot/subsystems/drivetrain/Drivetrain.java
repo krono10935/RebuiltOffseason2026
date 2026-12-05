@@ -79,6 +79,7 @@ public abstract class Drivetrain extends SubsystemBase {
     }
 
     inputs.speeds = kinematics.toChassisSpeeds(this.inputs.moduleStates);
+    inputs.speed = Math.sqrt(Math.pow(inputs.speeds.vxMetersPerSecond, 2) + Math.pow(inputs.speeds.vyMetersPerSecond, 2));
 
     Logger.processInputs(getName(), inputs);
 
