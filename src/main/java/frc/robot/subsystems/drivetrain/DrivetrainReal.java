@@ -22,6 +22,8 @@ import frc.robot.subsystems.drivetrain.chassisSpeedsCalculator.ControllerChassis
 import frc.robot.subsystems.drivetrain.chassisSpeedsCalculator.HomeToSupplierChassisSpeedsCalculator;
 import frc.robot.subsystems.drivetrain.configsStructure.ChassisConstants;
 import frc.robot.subsystems.drivetrain.constants.DrivetrainConstants;
+import frc.robot.subsystems.drivetrain.module.SwerveModuleCTRE;
+import frc.robot.subsystems.drivetrain.module.SwerveModuleIO;
 
 import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.Logger;
@@ -275,6 +277,12 @@ public class DrivetrainReal extends Drivetrain {
                 chassisSpeedsCalculator.getControllerInputs(), 
                 false))
         .withName("DriveRobotRelative");
+    }
+
+    public void driveVoltage(double volts){
+        for (SwerveModuleIO module : io){
+            ((SwerveModuleCTRE)module).setDriveVoltageAndSteerAngle(volts, Rotation2d.kZero);
+        }
     }
 
     /**
