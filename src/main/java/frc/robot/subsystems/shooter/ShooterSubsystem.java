@@ -155,7 +155,7 @@ public class ShooterSubsystem extends SubsystemBase {
     * @return if the shooter is ready to shoot
     */
     public Trigger isReadyToShoot(){
-        return new Trigger(()-> flywheel.isAtGoal() && hood.isAtGoal());
+        return new Trigger(()-> flywheel.isAtGoal() && hood.isAtGoal() && GeneralRobotState.getInstance().getHasIntakeOpened());
     }
 
     /**
