@@ -32,7 +32,7 @@ public class GeneralRobotState {
       return instance;
   }
 
-  private static boolean hasIntakeOpened;
+  private boolean hasIntakeOpened;
   private final Alliance alliance;
   private SwerveDrivePoseEstimator poseEstimator;
   private Supplier<ChassisSpeeds> speedsSupplier;
@@ -188,11 +188,11 @@ public class GeneralRobotState {
       field.getObject("path").setPoses(path);
   }
 
-  public static boolean getHasIntakeOpened() {
+  public boolean getHasIntakeOpened() {
     return hasIntakeOpened;
   }
 
-  public static void setHasIntakeOpened(boolean hasIntakeOpened) {
-    GeneralRobotState.hasIntakeOpened = hasIntakeOpened;
+  public void setHasIntakeOpened(boolean hasIntakeOpened) {
+    this.hasIntakeOpened = hasIntakeOpened;
   }
 }

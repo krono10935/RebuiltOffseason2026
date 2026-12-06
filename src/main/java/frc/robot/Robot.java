@@ -148,7 +148,7 @@ public class Robot extends LoggedRobot {
     SmartDashboard.putBoolean("Won Autonomous", HubTimingUtil.getInstance().getDidWin());
     SmartDashboard.putBoolean("Is Hub Active", HubTimingUtil.getInstance().checkHubOn(matchTime));
     SmartDashboard.putNumber("Battery Voltage", RobotController.getBatteryVoltage());
-    SmartDashboard.putBoolean("Is Intake Open", GeneralRobotState.getHasIntakeOpened());
+    SmartDashboard.putBoolean("Is Intake Open", GeneralRobotState.getInstance().getHasIntakeOpened());
     SmartDashboard.putData("Field", GeneralRobotState.getInstance().getField());
     SmartDashboard.putNumber("Robot Angle", GeneralRobotState.getInstance().getEstimatedPose().getRotation().getDegrees());
     SmartDashboard.putNumber("Robot Velocity X", GeneralRobotState.getInstance().getChassisSpeedsSupplier().get().vxMetersPerSecond);
@@ -212,10 +212,10 @@ public class Robot extends LoggedRobot {
       m_autonomousCommand.cancel();
     }
 
-    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
+    // m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
 
     if (m_teleopSuperStructre != null) {
-      CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
+      // CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
     }
   }
 

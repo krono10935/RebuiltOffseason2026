@@ -67,8 +67,8 @@ public class FlywheelIOReal implements FlywheelIO {
     public void setVoltage(double voltage) {
         getLeadMotor().setVoltage(voltage);
         flywheelMotors[1].setVoltage(voltage);
-        flywheelMotors[2].setVoltage(-voltage);
-        flywheelMotors[3].setVoltage(-voltage);
+        flywheelMotors[2].setVoltage(voltage);
+        flywheelMotors[3].setVoltage(voltage);
     }
 
     @Override

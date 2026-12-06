@@ -31,7 +31,7 @@ public class HoodIOReal implements HoodIO {
 
     private final DutyCycleEncoder absoluteEncoder;
     private final LoggedNetworkNumber realPositionOffsetRot = 
-        new LoggedNetworkNumber("HoodSubsystem/realPositionOffsetRot",0.063);
+        new LoggedNetworkNumber("HoodSubsystem/realPositionOffsetRot",0.062);
 
     private double setpoint = 0 ;
 
