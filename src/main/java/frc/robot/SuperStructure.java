@@ -237,16 +237,17 @@ public class SuperStructure extends SuperStructureBase {
      * @param intakeCommand command defining the intake behavior
      * @return command containing the complete shooting behavior
      */
-    private Command shootingState(Command intakeCommand) {
+    private Command shootingState(Command intakeCommand, boolean isScoring) {
+        Command driveCommand = drivetrain.driveAndHomeToAngleSupplier(shootingAngularSupplier);
+        if (isScoring) {
+                driveCommand = driveCommand.andThen(drivetrain.defenseModeCommand());
+        }
+
         return Commands.parallel(
-                shooter.shootCommand(),
+                isScoring ? shooter.shootCommand() : shooter.deliveryCommand(),
                 intakeCommand,
                 Commands.waitUntil(shooter.isReadyToShoot()).andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
-                drivetrain.driveAndHomeToAngleSupplier(shootingAngularSupplier).andThen(
-                                drivetrain.defenseModeCommand()
-                                .unless(() -> shootingAngularSupplier.isDelivery()
-                        )
-                )
+                driveCommand
         );
     }
 
@@ -317,16 +318,34 @@ public class SuperStructure extends SuperStructureBase {
 
         State shootingClosed = stateMachine.addState(
                 shootingState(
-                        intake.closePivotOnRoller(true)
+                        intake.closePivotOnRoller(true),
+                        true
                 ),
                 Constants.SHOOTING_CLOSED
         );
 
         State shootingIntake = stateMachine.addState(
                 shootingState(
-                        intake.deployIntake(false)
+                        intake.deployIntake(false),
+                        true
                 ),
                 Constants.SHOOTING_INTAKE
+        );
+
+        State deliveryClosed = stateMachine.addState(
+                shootingState(
+                        intake.closePivotOnRoller(true),
+                        false
+                ),
+                Constants.DELIVERY_CLOSED
+        );
+
+        State deliveryIntake = stateMachine.addState(
+                shootingState(
+                        intake.deployIntake(false),
+                        false
+                ),
+                Constants.DELIVERY_INTAKE
         );
 
         stateMachine.setInitialState(normalClosed);
@@ -403,7 +422,9 @@ public class SuperStructure extends SuperStructureBase {
          */
         stateMachine.switchFromAny(
                         shootingClosed,
-                        shootingIntake
+                        shootingIntake,
+                        deliveryClosed,
+                        deliveryIntake
                 )
                 .to(check)
                 .when(SHOOTING_TRIGGER.negate());
@@ -422,11 +443,19 @@ public class SuperStructure extends SuperStructureBase {
 
         // RT + LT -> shoot with intake running.
         shootingCheck.switchTo(shootingIntake)
-                .whenCompleteAnd(INTAKE_TRIGGER);
+                .whenCompleteAnd(INTAKE_TRIGGER.and(() -> !shootingAngularSupplier.isDelivery()));
 
         // RT without LT -> shoot with intake closed.
         shootingCheck.switchTo(shootingClosed)
-                .whenCompleteAnd(INTAKE_TRIGGER.negate());
+                .whenCompleteAnd(INTAKE_TRIGGER.negate().and(() -> !shootingAngularSupplier.isDelivery()));
+
+                        // RT + LT -> shoot with intake running.
+        shootingCheck.switchTo(deliveryIntake)
+                .whenCompleteAnd(INTAKE_TRIGGER.and(() -> shootingAngularSupplier.isDelivery()));
+
+        // RT without LT -> shoot with intake closed.
+        shootingCheck.switchTo(shootingClosed)
+                .whenCompleteAnd(INTAKE_TRIGGER.negate().and(() -> shootingAngularSupplier.isDelivery()));
 
         // ============================================================
         // EXIT SHOOTING CHECK

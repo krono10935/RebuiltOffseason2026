@@ -6,6 +6,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -133,6 +134,14 @@ public class ShooterSubsystem extends SubsystemBase {
 
         return setHoodAndFlywheelCommand;
     }
+
+    public Command deliveryCommand(){
+        return Commands.parallel(
+            hood.setAngleCommand(() -> Rotation2d.fromDegrees(45)).andThen(hood.disableHoodCommand()),
+            flywheel.spinUpCommand(() -> 30.0)
+        ).finallyDo(flywheel::spinDown);
+    }
+
 
     public ShootingParameters getParams() {
         return params;
