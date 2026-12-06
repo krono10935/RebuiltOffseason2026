@@ -113,6 +113,8 @@ public class SuperStructure extends SuperStructureBase {
                 drivetrain.stopCommand(), 
                 indexer.turnOffIndexer(), 
                 intake.haltAllIntakeCommand()
+
+
         );
 
         SHOOTING_TRIGGER = driverXboxController.rightBumper();
@@ -241,13 +243,18 @@ public class SuperStructure extends SuperStructureBase {
         return Commands.parallel(
                 shooter.shootCommand(),
                 intakeCommand,
-                Commands.waitUntil(shooter.isReadyToShoot()).andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
+                getIndexerWaitCommand().andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
                 drivetrain.driveAndHomeToAngleSupplier(shootingAngularSupplier).andThen(
                                 drivetrain.defenseModeCommand()
                                 .unless(() -> shootingAngularSupplier.isDelivery()
                         )
                 )
         );
+    }
+
+    private Command getIndexerWaitCommand(){
+        return Commands.waitUntil(shooter.isReadyToShoot());
+
     }
 
     /**
@@ -317,7 +324,8 @@ public class SuperStructure extends SuperStructureBase {
 
         State shootingClosed = stateMachine.addState(
                 shootingState(
-                        intake.closePivotOnRoller(true)
+                getIndexerWaitCommand().andThen(Commands.waitSeconds(1))
+                        .andThen(intake.closePivotOnRoller(true))
                 ),
                 Constants.SHOOTING_CLOSED
         );

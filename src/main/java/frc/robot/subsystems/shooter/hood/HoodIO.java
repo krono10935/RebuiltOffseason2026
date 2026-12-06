@@ -8,8 +8,8 @@ public interface HoodIO {
 
     @AutoLog
     public class HoodInputs {
-        boolean isAtGoal; // is the hood at angle setpoint
-        Rotation2d currentAngle; // hood angle
+        boolean isAtGoal = false; // is the hood at angle setpoint
+        Rotation2d currentAngle = Rotation2d.kZero; // hood angle
     }
 
     /**
@@ -17,6 +17,7 @@ public interface HoodIO {
      * @param angle the wanted angle
      */
     void setAngle(Rotation2d angle);
+    
 
     /**
      * holds the wanted hood angle

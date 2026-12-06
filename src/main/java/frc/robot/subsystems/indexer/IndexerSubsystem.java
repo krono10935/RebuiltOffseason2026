@@ -29,6 +29,7 @@ public class IndexerSubsystem extends SubsystemBase {
     io.updateInputs(inputs);
     Logger.processInputs(getName(), inputs);
     Logger.recordOutput("Indexer/isDisabled",isDisabled);
+    Logger.recordOutput("Indexer/Command", getCurrentCommand() == null ? "None" : getCurrentCommand().getName());
   }
 
   /**

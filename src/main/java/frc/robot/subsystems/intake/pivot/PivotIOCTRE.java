@@ -75,6 +75,8 @@ public class PivotIOCTRE implements PivotIO {
         Logger.recordOutput("Pivot/PIDController/Error", controller.getPositionError());
         Logger.recordOutput("Pivot/PIDController/Goal", controller.getGoal());
         Logger.recordOutput("Pivot/PIDController/Measurment", getAbsoluteEncoderPos());
+        Logger.recordOutput("Pivot/AbsEncoder", getAbsoluteEncoderPos());
+        Logger.recordOutput("Pivot/AbsEncoderRaw", dutyCycleEncoder.get());
 
 
     }
