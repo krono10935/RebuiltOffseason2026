@@ -28,12 +28,12 @@ public class HoodSubsystem extends SubsystemBase {
 
   /** Creates a new HoodSubsystem. */
   public HoodSubsystem() {
-    switch (Constants.currentMode) {
-      case REAL -> io = new HoodIOReal();
-      case SIM -> io = new HoodIOSim();
-      case REPLAY -> io = new HoodIO.HoodIOReplay();
-      default -> io = new HoodIOReal();
-    }
+    io = switch(Constants.currentMode) {
+      case SIM -> new HoodIOSim();
+      case REAL -> new HoodIOReal();
+      case REPLAY -> new HoodIOReplay();
+    };
+    
     inputs = new HoodInputsAutoLogged();
 
   }

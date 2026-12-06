@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake.pivot;
 
+import frc.robot.Constants;
 import frc.robot.GeneralRobotState;
 
 import java.util.function.DoubleSupplier;
@@ -61,7 +62,11 @@ public class PivotSubsystem extends SubsystemBase {
     //Create a new PivotSubsystem
     public PivotSubsystem(){
         inputs = new PivotInputsAutoLogged();
-        io = RobotBase.isReal() ? new PivotIOCTRE() : new PivotIOSim();
+        io = switch(Constants.currentMode) {
+            case SIM -> new PivotIOSim();
+            case REAL -> new PivotIOCTRE();
+            case REPLAY -> new PivotIOReplay();
+        };
     }
 
     @Override
