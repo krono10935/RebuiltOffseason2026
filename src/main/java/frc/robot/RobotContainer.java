@@ -155,6 +155,9 @@ public class RobotContainer {
 
     drivetrain.setDefaultCommand(drivetrain.driveCommand());
 
+    // driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller())
+    //   .onFalse(rollerSubsystem.turnOffRoller());
+
     LoggedNetworkNumber shootingSpeed = new LoggedNetworkNumber("Shooting speed", 5);
     LoggedNetworkNumber hoodAngle = new LoggedNetworkNumber("Hood angle", 3);
 

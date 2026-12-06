@@ -65,7 +65,7 @@ public class HubTimingUtil {
     private boolean didWin=false;
 
     public void checkDidWin() {
-        Optional<Alliance> oAlliance=DriverStation.getAlliance();
+        Optional<Alliance> oAlliance= DriverStation.getAlliance();
         Alliance alliance = oAlliance.orElse(Alliance.Red);
 
         if (DriverStation.getGameSpecificMessage().equals("R") && alliance == alliance.Red){

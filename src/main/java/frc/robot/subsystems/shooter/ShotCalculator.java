@@ -15,11 +15,13 @@ import edu.wpi.first.math.interpolation.InverseInterpolator;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import frc.robot.FieldConstants;
 import frc.robot.subsystems.shooter.ShootCalculatorWithMovement.ShootCalculatorWithMovementParams;
 import frc.robot.subsystems.shooter.flywheel.FlywheelConstants;
+import frc.robot.utils.HubTimingUtil;
 import frc.lib.field.AllianceFlipUtil;
 
 public class ShotCalculator {
@@ -126,9 +128,6 @@ public class ShotCalculator {
             );
         }
     }
-        
-    /** most recent shooter parameters */
-    private ShootingParameters latestParameters = null;
 
     /** min distance from shooter to hub */
     private static final double minDistance;
@@ -211,9 +210,6 @@ public class ShotCalculator {
      * @return ShootingParameters based on these parameters
      */
     public ShootingParameters getParameters(Pose2d estimatedPose, ChassisSpeeds robotRelativeVelocity){
-        if (latestParameters != null){
-            return latestParameters;
-        }
         
         Pose2d shooterPosition = shooterPoseAtShooting(estimatedPose, robotRelativeVelocity);
 
@@ -248,15 +244,13 @@ public class ShotCalculator {
         ValidityState state = ValidityState.VALID;
 
         // TODO: figure out how to implement this now (not different from the season just Dan will enjoy like I did)
-        // if (!Constants.HubTiming.isActiveWithMargin(
-        //     DriverStation.getMatchTime() - timeOfFlightMap.get(lookaheadShooterToTargetDistance),
-        //     0,
-        //     1
-        // )){
-        //     state = ValidityState.HUB_INACTIVE;
-        // }
+        if (!HubTimingUtil.getInstance().checkHubOn(
+            DriverStation.getMatchTime() - timeOfFlightMap.get(lookaheadShooterToTargetDistance) - 1
+        )){
+            state = ValidityState.HUB_INACTIVE;
+        }
 
-        if (Math.abs(robotRelativeVelocity.omegaRadiansPerSecond) > ShooterConstants.ANGULAR_DEADBAND_DEGREES_PER_SECOND){
+        if (Math.abs(robotRelativeVelocity.omegaRadiansPerSecond) > ShooterConstants.ANGULAR_DEADBAND_RADIANS_PER_SECOND){
                 state = ValidityState.TOO_MUCH_OMEGA_SPEED;
         }
 
@@ -360,7 +354,7 @@ public class ShotCalculator {
         ValidityState state = findValidityState(robotRelativeVelocity, shooterFieldRelativeSpeeds, lookaheadShooterToTargetDistance);
 
         // Build new shooting params record
-        latestParameters = 
+        ShootingParameters latestParameters = 
             new ShootingParameters(
             state,
             robotAngle,
@@ -401,7 +395,7 @@ public class ShotCalculator {
         ValidityState state = findValidityState(robotRelativeVelocity, shooterFieldRelativeSpeeds, distanceFromHub);
 
         // Build new shooting params record
-        latestParameters = 
+        ShootingParameters latestParameters = 
             new ShootingParameters(state,
             robotAngle,
             hoodAngle,
@@ -412,14 +406,4 @@ public class ShotCalculator {
 
         return latestParameters;
     }
-
-    /**
-     * Clear shooting parameters to allow recalculation
-     */
-    public void clearShootingParameters(){
-        latestParameters = null;
-    }
-
-
-
 }

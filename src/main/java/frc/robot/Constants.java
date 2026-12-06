@@ -2,6 +2,7 @@ package frc.robot;
 
 import com.ctre.phoenix6.CANBus;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.RobotBase;
 import frc.lib.statemachine.StateMachine;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
@@ -20,7 +21,7 @@ public class Constants {
     public static final CANBus rioBus = new CANBus("rio");
     public static final CANBus canivoreBus = new CANBus("Canivore");
 
-    public static boolean isPit = false; //TODO update before match
+    public static boolean isPit = !DriverStation.isFMSAttached() ; //TODO update before match
 
     public static enum Mode {
         /**

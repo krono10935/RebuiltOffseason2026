@@ -49,6 +49,8 @@ public class Robot extends LoggedRobot {
     CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand().ignoringDisable(true));
 
     container = RobotContainer.getInstance();
+
+    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
   }
 
   private void initializeLogging(){
@@ -67,7 +69,7 @@ public class Robot extends LoggedRobot {
           if (Constants.simMode == Mode.SIM) {
             Logger.addDataReceiver(new NT4Publisher());
           } else {
-            Logger.addDataReceiver(new NT4Publisher());
+            replayMode();
           }
       }
      } else {
@@ -212,7 +214,7 @@ public class Robot extends LoggedRobot {
       m_autonomousCommand.cancel();
     }
 
-    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
+    HubTimingUtil.getInstance().checkDidWin();
 
     if (m_teleopSuperStructre != null) {
       CommandScheduler.getInstance().schedule(m_teleopSuperStructre);

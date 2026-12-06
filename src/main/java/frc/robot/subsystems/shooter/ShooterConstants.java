@@ -1,11 +1,12 @@
 package frc.robot.subsystems.shooter;
 
+import frc.lib.math.UnitConversions;
 import frc.lib.statemachine.StateMachine.StateName;
 
 public class ShooterConstants {
 
     /** max rotational (how much the robot is spinning) speed for robot until the shotcalculator doesn't think the parameter is valid*/
-    public static final double ANGULAR_DEADBAND_DEGREES_PER_SECOND = 3; // TODO: configurate
+    public static final double ANGULAR_DEADBAND_RADIANS_PER_SECOND = UnitConversions.degreesToRadians(3); // TODO: configurate
 
     /** max linear (XY) speed until the shotcalculator doesn't think the parameter is valid*/
     public static final double LINEAR_SPEED_DEADBAND_MPS = 0.05; // TODO: configurate

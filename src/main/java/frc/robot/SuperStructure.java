@@ -240,10 +240,11 @@ public class SuperStructure extends SuperStructureBase {
      * @return command containing the complete shooting behavior
      */
     private Command shootingState(Command intakeCommand) {
+
         return Commands.parallel(
                 shooter.shootCommand(),
                 intakeCommand,
-                getIndexerWaitCommand().andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER)),
+                getIndexerWaitCommand().andThen(indexer.turnOnIndexer().onlyWhile(SHOOTING_TRIGGER.and(shooter.isReadyToShoot(shootingAngularSupplier::isDelivery)))),
                 drivetrain.driveAndHomeToAngleSupplier(shootingAngularSupplier).andThen(
                                 drivetrain.defenseModeCommand()
                                 .unless(() -> shootingAngularSupplier.isDelivery()
@@ -253,7 +254,7 @@ public class SuperStructure extends SuperStructureBase {
     }
 
     private Command getIndexerWaitCommand(){
-        return Commands.waitUntil(shooter.isReadyToShoot());
+        return Commands.waitUntil(shooter.isReadyToShoot(() -> shootingAngularSupplier.isDelivery()));
 
     }
 

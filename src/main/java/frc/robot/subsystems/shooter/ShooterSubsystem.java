@@ -3,6 +3,8 @@ package frc.robot.subsystems.shooter;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 
+import java.util.function.BooleanSupplier;
+
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -146,20 +148,19 @@ public class ShooterSubsystem extends SubsystemBase {
         Logger.recordOutput("Shooter/Command", this.getCurrentCommand() == null ? "None" : this.getCurrentCommand().getName());
         Logger.recordOutput("Shooter/shot parameters", params);
 
-        ShotCalculator.getInstance().clearShootingParameters();
-
-        SmartDashboard.putBoolean("Is Shooter Ready", isReadyToShoot().getAsBoolean());
+        SmartDashboard.putBoolean("Hub ready", isReadyToShoot(() ->false).getAsBoolean());
+        SmartDashboard.putBoolean("Delivery ready", isReadyToShoot(() ->true).getAsBoolean());
     }
 
    /**
     * checks whether the shooter is ready to shoot
     * @return if the shooter is ready to shoot
     */
-    public Trigger isReadyToShoot(){
+    public Trigger isReadyToShoot(BooleanSupplier isDelivery){
         return new Trigger(
             ()-> flywheel.isAtGoal() && hood.isAtGoal() 
                 && GeneralRobotState.getInstance().getHasIntakeOpened() 
-                && params.validityState() == ValidityState.VALID
+                && (isDelivery.getAsBoolean()) ? true : params.validityState() == ValidityState.VALID
         );
     }
 
