@@ -64,11 +64,6 @@ public class FlywheelIOReal implements FlywheelIO {
     }
 
     @Override
-    public void holdSpeed(double mps) {
-        getLeadMotor().setControl(new VelocityVoltage(mps / FlywheelConstants.FLYWHEEL_CIRCUMFERENCE).withSlot(1));
-    }
-
-    @Override
     public void setVoltage(double voltage) {
         getLeadMotor().setVoltage(voltage);
         flywheelMotors[1].setVoltage(voltage);

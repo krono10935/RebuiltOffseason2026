@@ -41,6 +41,9 @@ public class FlywheelConstants {
     /** the offset from the robot's center to the flywheel's position */
     public static final Transform3d ROBOT_TO_FLYWHEEL = new Transform3d(0.30, 0, 0.525, Rotation3d.kZero);
 
+    /** idle speed of the flywheel (mps) */
+    public static final double IDLE_FLYWHEEL_SPEED_MPS = 15.0;
+    
     // SYSID constants
 
     /**

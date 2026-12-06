@@ -28,12 +28,6 @@ public interface FlywheelIO {
     void basicSpinUp(double dutyCycle);
 
     /**
-     * holds the wanted flywheel speed (slow but accurate PID)
-     * @param mps the wanted speed in meters/second
-     */
-    void holdSpeed(double mps);
-
-    /**
      * sets flywheel motors voltage
      * @param voltage the voltage to give the motors
      */

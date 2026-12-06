@@ -58,15 +58,6 @@ public class FlywheelSubsystem extends SubsystemBase {
   }
 
   /**
-   * command the io to hold the wanted flywheel speed
-   * @param mps the wanted speed in meters/second
-   */
-  private void holdSpeed(double mps){
-    if (isDisabled) return;
-    io.holdSpeed(mps);
-  }
-
-  /**
    * commands the io to set the wanted flywheel speed dutycycle
    * @param dutyCycle the wanted duty cycle
    */
@@ -85,6 +76,13 @@ public class FlywheelSubsystem extends SubsystemBase {
    */
   public void stop(){
     io.stop();
+  }
+
+  /**
+   * commands the io to spin down the flywheel (set to idle speed)
+   */
+  public void spinDown() {
+    spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
   }
 
   /**
@@ -119,14 +117,6 @@ public class FlywheelSubsystem extends SubsystemBase {
    */
   public Command spinUpCommand(Supplier<Double> mpsSupplier){
     return new FunctionalCommand(() -> {}, () -> this.spinUp(mpsSupplier.get()),(fin) -> this.stop(),() -> false, this).withName("spinUpFlywheel");
-  }
-
-  /**
-   * @param mps the wanted speed in meters/second
-   * @return the command the hold the flywheel's speed
-   */
-  public Command holdSpeedCommand(Supplier<Double> mpsSupplier){
-    return Commands.runEnd(() -> this.holdSpeed(mpsSupplier.get()),this::stop, this).withName("holdFlywheelSpeed");
   }
 
   /**

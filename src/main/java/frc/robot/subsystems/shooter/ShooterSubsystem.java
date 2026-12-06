@@ -120,7 +120,7 @@ public class ShooterSubsystem extends SubsystemBase {
         // set the state to the hold speed state (slower, more accurate PID) when the flywheel is close enough to the goal
         setSpeedState.switchTo(holdSpeedState).when(flywheel::isAtGoal);
 
-        Command setFlywheelSpeedStateMachineCommand = setFlywheelSpeedStateMachine.finallyDo(flywheel::stop);
+        Command setFlywheelSpeedStateMachineCommand = setFlywheelSpeedStateMachine.finallyDo(flywheel::spinDown);
         Command setHoodAngleStateMachineCommand = setHoodAngleStateMachine.finallyDo(() -> CommandScheduler.getInstance().schedule(hood.disableHoodCommand()));
 
         // create a custom command that runs both the flywheel speed's command and the hood angle's command
