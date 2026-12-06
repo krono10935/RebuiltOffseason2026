@@ -163,19 +163,20 @@ public class ShotCalculator {
         timeOfFlightMap.put(distance,timeOfFlight);
     }
     static {
-        minDistance = 0.7; // TODO: find the real value
+        minDistance = 0.75; // TODO: find the real value
         maxDistance = 3.50; // TODO: find the real value
         phaseDelay = 0.015; // TODO: find the real value
 
-        putToMaps(0.6988480558608343, 0.75, 30, 1);
-        putToMaps(1.1, 12, 30, 1);
-        putToMaps(1.5, 18, 26, 1);
-        putToMaps(1.9, 19, 28, 1);
-        putToMaps(2, 20, 28.5,1); // robotikono
-        putToMaps(2.4,22, 32, 1);
-        putToMaps(2.8, 22.5, 34, 1);
-        putToMaps(3, 24, 35, 1); // robotkono
-        putToMaps(3.4, 26, 37, 1);
+        putToMaps(0.75, 2, 27.5, 0.85);
+        putToMaps(1, 10, 25, 0.97);
+        putToMaps(1.25, 15, 25, 0.8);
+        putToMaps(1.5, 19, 26, 0.9);
+        putToMaps(1.75, 21.5, 26.5, 0.9);
+        putToMaps(2.0, 24, 27, 0.97);
+        putToMaps(2.25, 25.5, 28, 0.95);
+        putToMaps(2.5, 27, 28.5, 1);
+        putToMaps(3.0, 30, 30, 1);
+        putToMaps(3.5, 31.75, 31.75, 1.05);
     }
 
     /**

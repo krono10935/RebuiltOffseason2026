@@ -77,8 +77,8 @@ public class PivotSubsystem extends SubsystemBase {
         }
         Logger.recordOutput("Arm angle", inputs.angle.getDegrees());
         
-        if(isPivotOpen()){
-            GeneralRobotState.setHasIntakeOpened(true);
+        if(isPivotOpen()){ // TODO move to the command
+            GeneralRobotState.getInstance().setHasIntakeOpened(true);
         }
     }
 
