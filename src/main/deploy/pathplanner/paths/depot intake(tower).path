@@ -112,7 +112,7 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
+    "velocity": 0.001,
     "rotation": -36.90922212801038
   },
   "reversed": false,
