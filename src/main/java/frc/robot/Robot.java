@@ -212,10 +212,10 @@ public class Robot extends LoggedRobot {
       m_autonomousCommand.cancel();
     }
 
-    // m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
+    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
 
     if (m_teleopSuperStructre != null) {
-      // CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
+      CommandScheduler.getInstance().schedule(m_teleopSuperStructre);
     }
   }
 

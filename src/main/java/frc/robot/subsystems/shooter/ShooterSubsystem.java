@@ -18,6 +18,7 @@ import frc.lib.statemachine.StateMachine.State;
 import frc.robot.GeneralRobotState;
 import frc.robot.subsystems.drivetrain.constants.SysIDConstants;
 import frc.robot.subsystems.shooter.ShotCalculator.ShootingParameters;
+import frc.robot.subsystems.shooter.ShotCalculator.ValidityState;
 import frc.robot.subsystems.shooter.flywheel.FlywheelSubsystem;
 import frc.robot.subsystems.shooter.hood.HoodSubsystem;
 
@@ -155,7 +156,11 @@ public class ShooterSubsystem extends SubsystemBase {
     * @return if the shooter is ready to shoot
     */
     public Trigger isReadyToShoot(){
-        return new Trigger(()-> flywheel.isAtGoal() && hood.isAtGoal() && GeneralRobotState.getInstance().getHasIntakeOpened());
+        return new Trigger(
+            ()-> flywheel.isAtGoal() && hood.isAtGoal() 
+                && GeneralRobotState.getInstance().getHasIntakeOpened() 
+                && params.validityState() == ValidityState.VALID
+        );
     }
 
     /**
