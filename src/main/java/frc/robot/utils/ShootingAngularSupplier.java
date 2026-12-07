@@ -44,7 +44,7 @@ public class ShootingAngularSupplier implements Supplier<Rotation2d>{
 
         Logger.recordOutput("IsDelivery", isDelivery);
 
-        return !isDelivery;
+        return isDelivery;
     }
                   
     private Rotation2d getHub() {
