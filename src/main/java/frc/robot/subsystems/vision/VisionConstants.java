@@ -47,7 +47,7 @@ public class VisionConstants {
                 new Translation3d(0.238, 0.045, 0.17), //meters
                 new Rotation3d(0, Units.degreesToRadians(-35), 0)
             ),
-            new StdDevsFactors(0, 0, 0.1, 0.3),
+            new StdDevsFactors(0.3, 0.3, 0.1, 0.3),
             new StdDevsFactors(0.15, 0.35, 0.1, 0.3)
         );
         
