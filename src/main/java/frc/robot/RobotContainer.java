@@ -417,6 +417,8 @@ public class RobotContainer {
        indexerSubsystem.turnOnIndexer()
      ));
 
+     NamedCommands.registerCommand("SpinUp", shooterSubsystem.spinDownCommand());
+
      NamedCommands.registerCommand("OpenIntakeHopper", intakeCoordinator.openWithHopper());
 
      NamedCommands.registerCommand("WaitUntilNoFuel",Commands.waitUntil(() -> !GeneralRobotState.getInstance().hasBalls()));

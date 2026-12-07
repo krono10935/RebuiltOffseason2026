@@ -122,6 +122,23 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
+      "name": "Spin up",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "SpinUp"
+        }
+      }
+    },
+    {
+      "name": "OpenHopper",
+      "waypointRelativePos": 0.09,
+      "endWaypointRelativePos": null,
+      "command": null
+    },
+    {
       "name": "",
       "waypointRelativePos": 0.26570915619389596,
       "endWaypointRelativePos": 1.45,
