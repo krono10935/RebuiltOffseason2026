@@ -1,0 +1,224 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.756,
+        "y": 6.029515050167224
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.862913914387712,
+        "y": 7.558455258024571
+      },
+      "isLocked": false,
+      "linkedName": "LTrench - LTrench stationary shoot"
+    },
+    {
+      "anchor": {
+        "x": 4.874924749164201,
+        "y": 7.364
+      },
+      "prevControl": {
+        "x": 3.7530100334484704,
+        "y": 7.349414715719218
+      },
+      "nextControl": {
+        "x": 6.206191618094948,
+        "y": 7.381306935602993
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.651590909090908,
+        "y": 6.147897727272728
+      },
+      "prevControl": {
+        "x": 7.6173829431383115,
+        "y": 7.510735785956843
+      },
+      "nextControl": {
+        "x": 7.675842452433994,
+        "y": 5.181721419228436
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.796125,
+        "y": 5.003840909090909
+      },
+      "prevControl": {
+        "x": 7.371054793152464,
+        "y": 4.602877319442729
+      },
+      "nextControl": {
+        "x": 5.872182274247491,
+        "y": 5.648210702341137
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.732859531772575,
+        "y": 7.4
+      },
+      "prevControl": {
+        "x": 6.759971796697076,
+        "y": 7.4
+      },
+      "nextControl": {
+        "x": 4.679182751956951,
+        "y": 7.4
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.383628762542128,
+        "y": 7.4
+      },
+      "prevControl": {
+        "x": 4.701752483552281,
+        "y": 7.4
+      },
+      "nextControl": {
+        "x": 3.063661132739851,
+        "y": 7.4
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.756,
+        "y": 6.029515050167224
+      },
+      "prevControl": {
+        "x": 3.1519698996655516,
+        "y": 7.43007525083612
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "LTrench - LTrench stationary shoot"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.7442748091603025,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.202290076335878,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.8,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 2.6335877862595423,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 3.5,
+      "rotationDegrees": -0.011
+    },
+    {
+      "waypointRelativePos": 4.013358778625954,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 5.3606870229007635,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Intake",
+      "minWaypointRelativePos": 1.6553998351195356,
+      "maxWaypointRelativePos": 2.8689200329760927,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 3.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0.3,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 1.1,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Spin up",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "SpinUp"
+        }
+      }
+    },
+    {
+      "name": "",
+      "waypointRelativePos": 1.66,
+      "endWaypointRelativePos": 2.87,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "deployIntake"
+        }
+      }
+    },
+    {
+      "name": "Close roller",
+      "waypointRelativePos": 2.87,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "openPivotOffRoller"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.001,
+    "rotation": -45.76976262134276
+  },
+  "reversed": false,
+  "folder": "2 cycle left",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": -45.76976262134276
+  },
+  "useDefaultConstraints": true
+}
