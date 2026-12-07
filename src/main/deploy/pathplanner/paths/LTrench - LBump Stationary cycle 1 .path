@@ -97,7 +97,7 @@
       "minWaypointRelativePos": 2.229802513464991,
       "maxWaypointRelativePos": 2.5583482944344706,
       "constraints": {
-        "maxVelocity": 2.0,
+        "maxVelocity": 3.0,
         "maxAcceleration": 3.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
@@ -134,7 +134,7 @@
     },
     {
       "name": "OpenHopper",
-      "waypointRelativePos": 0.09,
+      "waypointRelativePos": 0.04,
       "endWaypointRelativePos": null,
       "command": null
     },
