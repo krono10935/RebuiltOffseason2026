@@ -286,12 +286,12 @@ public class SuperStructure extends SuperStructureBase {
          * They only decide which real state should come next.
          */
         State check = stateMachine.addState(
-                shooter.spinDownCommand(),
+                Commands.none(),
                 Constants.SUPERSTRUCTURE_CHECK
         );
 
         State shootingCheck = stateMachine.addState(
-                shooter.spinDownCommand(),
+                Commands.none(),
                 Constants.SUPERSTRUCTURE_SHOOTING_CHECK
         );
 
