@@ -57,4 +57,6 @@ public class Constants {
 
     public static final SuperStructureBase.SuperMode SHOOTING_CLOSED = new SuperStructureBase.SuperMode("SHOOTING_CLOSED");
     public static final SuperStructureBase.SuperMode SHOOTING_INTAKE = new SuperStructureBase.SuperMode("SHOOTING_INTAKE");
+    public static final SuperStructureBase.SuperMode DELIVERY_CLOSED = new SuperStructureBase.SuperMode("DELIVERY_CLOSED");
+    public static final SuperStructureBase.SuperMode DELIVERY_INTAKE = new SuperStructureBase.SuperMode("DELIVERY_INTAKE");
 }

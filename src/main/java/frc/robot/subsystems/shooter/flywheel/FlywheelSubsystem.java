@@ -95,6 +95,13 @@ public class FlywheelSubsystem extends SubsystemBase {
   }
 
   /**
+   * commands the io to spin down the flywheel (set to idle speed)
+   */
+  public void spinDown() {
+    spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
+  }
+
+  /**
    * @return the current flywheel speed in meters/second
    */
   public double getSpeed(){

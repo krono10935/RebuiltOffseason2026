@@ -4,6 +4,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -39,7 +40,11 @@ public class ShootingAngularSupplier implements Supplier<Rotation2d>{
         Pose2d robotPose = GeneralRobotState.getInstance().getEstimatedPose();
         double x = robotPose.getX();
 
-        return FieldConstants.blueLineMeters < x && x < FieldConstants.redLineMeters;
+        boolean isDelivery = FieldConstants.blueLineMeters < x && x < FieldConstants.redLineMeters;
+
+        Logger.recordOutput("IsDelivery", isDelivery);
+
+        return !isDelivery;
     }
                   
     private Rotation2d getHub() {

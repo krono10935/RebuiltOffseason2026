@@ -59,6 +59,8 @@ public class FlywheelConstants {
      * How many seconds to perform the test for the sysID routine
      */
     public static final double TIMEOUT = 10;
+
+    public static final double IDLE_FLYWHEEL_SPEED_MPS = 15;
         
     /**
      * @param isInverted should the motor's output be inverted
@@ -96,8 +98,8 @@ public class FlywheelConstants {
         
         // current limits
 
-        config.CurrentLimits.StatorCurrentLimit = 90;
-        config.CurrentLimits.SupplyCurrentLimit = 55;
+        config.CurrentLimits.StatorCurrentLimit = 70;
+        config.CurrentLimits.SupplyCurrentLimit = 50;
 
         config.CurrentLimits.StatorCurrentLimitEnable = true;
         config.CurrentLimits.SupplyCurrentLimitEnable = true;
@@ -122,8 +124,8 @@ public class FlywheelConstants {
         
         // current limits
 
-        config.CurrentLimits.StatorCurrentLimit = 60;
-        config.CurrentLimits.SupplyCurrentLimit = 35;
+        config.CurrentLimits.StatorCurrentLimit = 80;
+        config.CurrentLimits.SupplyCurrentLimit = 50;
 
         config.CurrentLimits.StatorCurrentLimitEnable = true;
         config.CurrentLimits.SupplyCurrentLimitEnable = true;

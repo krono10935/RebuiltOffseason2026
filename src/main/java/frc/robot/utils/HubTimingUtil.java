@@ -2,9 +2,10 @@ package frc.robot.utils;
 
 import java.util.Optional;
 
+import org.littletonrobotics.junction.Logger;
+
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class HubTimingUtil {
     private final static HubTimingUtil INSTANCE = new HubTimingUtil();
@@ -32,6 +33,7 @@ public class HubTimingUtil {
         }
     }
     public Shift checkShift(double time) {
+        Logger.recordOutput("Shift/time", time);
         if (130<time && time<140){
             return Shift.TRANSITION_SHIFT;
         }
@@ -84,6 +86,8 @@ public class HubTimingUtil {
 
     public boolean checkHubOn(double time){
         Shift currentShift = checkShift(time);
+
+        Logger.recordOutput("CurrentShift", currentShift);
         if (didWin){
             switch (currentShift){
                 case TRANSITION_SHIFT: return true;

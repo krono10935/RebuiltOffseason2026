@@ -244,13 +244,13 @@ public class ShotCalculator {
         ValidityState state = ValidityState.VALID;
 
         // TODO: figure out how to implement this now (not different from the season just Dan will enjoy like I did)
-        if (!HubTimingUtil.getInstance().checkHubOn(
-            DriverStation.getMatchTime() - timeOfFlightMap.get(lookaheadShooterToTargetDistance) - 1
-        )){
-            state = ValidityState.HUB_INACTIVE;
-        }
+        // if (!HubTimingUtil.getInstance().checkHubOn(
+        //     DriverStation.getMatchTime() - timeOfFlightMap.get(lookaheadShooterToTargetDistance) - 1
+        // )){
+        //     state = ValidityState.HUB_INACTIVE;
+        // }
 
-        if (Math.abs(robotRelativeVelocity.omegaRadiansPerSecond) > ShooterConstants.ANGULAR_DEADBAND_RADIANS_PER_SECOND){
+        if (!ShooterConstants.SHOOT_WITH_MOVEMENT && Math.abs(robotRelativeVelocity.omegaRadiansPerSecond) > ShooterConstants.ANGULAR_DEADBAND_RADIANS_PER_SECOND){
                 state = ValidityState.TOO_MUCH_OMEGA_SPEED;
         }
 

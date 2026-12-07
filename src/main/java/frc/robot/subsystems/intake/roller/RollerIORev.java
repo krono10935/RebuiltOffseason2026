@@ -89,12 +89,12 @@ public class RollerIORev implements RollerIO {
     PeriodicStatus0 status0 = motor.getPeriodicStatus0();
     if (status0 != null) {
       Logger.recordOutput(prefix + "Inverted", status0.inverted);
-      Logger.recordOutput(prefix + "PrimaryHeartbeatLock", status0.primaryHeartbeatLock);
+      // Logger.recordOutput(prefix + "PrimaryHeartbeatLock", status0.primaryHeartbeatLock);
     }
 
-    // Limits
-    Logger.recordOutput(prefix + "Limits/ForwardLimitSwitchPressed", motor.getForwardLimitSwitch().isPressed());
-    Logger.recordOutput(prefix + "Limits/ReverseLimitSwitchPressed", motor.getReverseLimitSwitch().isPressed());
+    // // Limits
+    // Logger.recordOutput(prefix + "Limits/ForwardLimitSwitchPressed", motor.getForwardLimitSwitch().isPressed());
+    // Logger.recordOutput(prefix + "Limits/ReverseLimitSwitchPressed", motor.getReverseLimitSwitch().isPressed());
     Logger.recordOutput(prefix + "Limits/ForwardSoftLimitReached", motor.getForwardSoftLimit().isReached());
     Logger.recordOutput(prefix + "Limits/ReverseSoftLimitReached", motor.getReverseSoftLimit().isReached());
 
@@ -114,28 +114,28 @@ public class RollerIORev implements RollerIO {
     Logger.recordOutput(prefix + "Encoder/VelocityMPS", motor.getEncoder().getVelocity());
 
     // Sensors on the data port (zero when nothing is plugged in)
-    SparkAnalogSensor analog = motor.getAnalog();
-    Logger.recordOutput(prefix + "Analog/Voltage", analog.getVoltage());
-    Logger.recordOutput(prefix + "Analog/Position", analog.getPosition());
-    Logger.recordOutput(prefix + "Analog/Velocity", analog.getVelocity());
+    // SparkAnalogSensor analog = motor.getAnalog();
+    // Logger.recordOutput(prefix + "Analog/Voltage", analog.getVoltage());
+    // Logger.recordOutput(prefix + "Analog/Position", analog.getPosition());
+    // Logger.recordOutput(prefix + "Analog/Velocity", analog.getVelocity());
 
-    SparkAbsoluteEncoder absoluteEncoder = motor.getAbsoluteEncoder();
-    Logger.recordOutput(prefix + "AbsoluteEncoder/Position", absoluteEncoder.getPosition());
-    Logger.recordOutput(prefix + "AbsoluteEncoder/Velocity", absoluteEncoder.getVelocity());
+    // SparkAbsoluteEncoder absoluteEncoder = motor.getAbsoluteEncoder();
+    // Logger.recordOutput(prefix + "AbsoluteEncoder/Position", absoluteEncoder.getPosition());
+    // Logger.recordOutput(prefix + "AbsoluteEncoder/Velocity", absoluteEncoder.getVelocity());
 
     // These have no usable getter (getAlternateEncoder() would turn off the limit switch inputs),
     // so they come from the raw status frames and are skipped until the frame has arrived
-    PeriodicStatus4 status4 = motor.getPeriodicStatus4();
-    if (status4 != null) {
-      Logger.recordOutput(prefix + "AlternateEncoder/Position", status4.externalOrAltEncoderPosition);
-      Logger.recordOutput(prefix + "AlternateEncoder/Velocity", status4.externalOrAltEncoderVelocity);
-    }
-    PeriodicStatus6 status6 = motor.getPeriodicStatus6();
-    if (status6 != null) {
-      Logger.recordOutput(prefix + "AbsoluteEncoder/UnadjustedDutyCycle", status6.unadjustedDutyCycle);
-      Logger.recordOutput(prefix + "AbsoluteEncoder/DutyCyclePeriod", status6.dutyCyclePeriod);
-      Logger.recordOutput(prefix + "AbsoluteEncoder/NoSignal", status6.dutyCycleNoSignal);
-    }
+    // PeriodicStatus4 status4 = motor.getPeriodicStatus4();
+    // if (status4 != null) {
+    //   Logger.recordOutput(prefix + "AlternateEncoder/Position", status4.externalOrAltEncoderPosition);
+    //   Logger.recordOutput(prefix + "AlternateEncoder/Velocity", status4.externalOrAltEncoderVelocity);
+    // }
+    // PeriodicStatus6 status6 = motor.getPeriodicStatus6();
+    // if (status6 != null) {
+    //   Logger.recordOutput(prefix + "AbsoluteEncoder/UnadjustedDutyCycle", status6.unadjustedDutyCycle);
+    //   Logger.recordOutput(prefix + "AbsoluteEncoder/DutyCyclePeriod", status6.dutyCyclePeriod);
+    //   Logger.recordOutput(prefix + "AbsoluteEncoder/NoSignal", status6.dutyCycleNoSignal);
+    // }
 
     // Closed loop controller
     SparkClosedLoopController controller = motor.getClosedLoopController();
@@ -144,8 +144,8 @@ public class RollerIORev implements RollerIO {
     Logger.recordOutput(prefix + "ClosedLoop/IsAtSetpoint", controller.isAtSetpoint());
     Logger.recordOutput(prefix + "ClosedLoop/SelectedSlot", controller.getSelectedSlot());
     Logger.recordOutput(prefix + "ClosedLoop/IAccum", controller.getIAccum());
-    Logger.recordOutput(prefix + "ClosedLoop/MAXMotionSetpointPosition", controller.getMAXMotionSetpointPosition());
-    Logger.recordOutput(prefix + "ClosedLoop/MAXMotionSetpointVelocity", controller.getMAXMotionSetpointVelocity());
+    // Logger.recordOutput(prefix + "ClosedLoop/MAXMotionSetpointPosition", controller.getMAXMotionSetpointPosition());
+    // Logger.recordOutput(prefix + "ClosedLoop/MAXMotionSetpointVelocity", controller.getMAXMotionSetpointVelocity());
   }
 
   /**

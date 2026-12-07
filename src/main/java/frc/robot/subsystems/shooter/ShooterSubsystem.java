@@ -8,6 +8,7 @@ import java.util.function.BooleanSupplier;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -158,11 +159,27 @@ public class ShooterSubsystem extends SubsystemBase {
     */
     public Trigger isReadyToShoot(BooleanSupplier isDelivery){
         return new Trigger(
-            ()-> flywheel.isAtGoal() && hood.isAtGoal() 
+            ()-> {
+
+                boolean canShoot = (isDelivery.getAsBoolean()) ? true : params.validityState() == ValidityState.VALID;
+
+                boolean isReady = flywheel.isAtGoal() && hood.isAtGoal() 
                 && GeneralRobotState.getInstance().getHasIntakeOpened() 
-                && (isDelivery.getAsBoolean()) ? true : params.validityState() == ValidityState.VALID
+                && canShoot;
+                
+                Logger.recordOutput("IsReadyToShoot", isReady);
+                return isReady;
+            }
         );
     }
+
+    public Command deliveryCommand(){
+        return Commands.parallel(
+            hood.setAngleCommand(() -> Rotation2d.fromDegrees(45)).andThen(hood.disableHoodCommand()),
+            flywheel.spinUpCommand(() -> 30.0)
+        ).finallyDo(flywheel::spinDown);
+    }
+
 
     /**
      * a command to toggle whether the shooter is enabled or disabled
