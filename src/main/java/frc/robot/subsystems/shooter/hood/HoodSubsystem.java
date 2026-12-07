@@ -19,6 +19,7 @@ import frc.lib.statemachine.StateMachine;
 import frc.lib.statemachine.StateMachine.State;
 import frc.robot.Constants;
 import frc.robot.Constants.Mode;
+import frc.robot.GeneralRobotState;
 
 public class HoodSubsystem extends SubsystemBase {
 
@@ -43,7 +44,7 @@ public class HoodSubsystem extends SubsystemBase {
    * @param angle the wanted angle
    */
   public void setAngle(Rotation2d angle){
-    if (isDisabled) return;
+    if (isDisabled || !GeneralRobotState.getInstance().getHasIntakeOpened()) return;
     io.setAngle(angle);
   }
 
@@ -52,7 +53,7 @@ public class HoodSubsystem extends SubsystemBase {
    * @param angle the wanted angle
    */
   public void holdAngle(Rotation2d angle){
-    if (isDisabled) return;
+    if (isDisabled || !GeneralRobotState.getInstance().getHasIntakeOpened()) return;
     io.holdAngle(angle);
   }
 
