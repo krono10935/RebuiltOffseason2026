@@ -168,14 +168,14 @@ public class ShotCalculator {
 
         putToMaps(0.75, 2, 27.5, 0.85);
         putToMaps(1, 10, 25, 0.97);
-        putToMaps(1.25, 15, 25.5, 0.8);
-        putToMaps(1.5, 19, 26.5, 0.9);
-        putToMaps(1.75, 21.5, 27, 0.9);
-        putToMaps(2.0, 24, 27.5, 0.97);
-        putToMaps(2.25, 25.5, 28.5, 0.95);
-        putToMaps(2.5, 27, 29, 1);
-        putToMaps(3.0, 30, 30.5, 1);
-        putToMaps(3.5, 31.75, 32.25, 1.05);
+        putToMaps(1.25, 15, 26.25, 0.8);
+        putToMaps(1.5, 19, 26.25, 0.9);
+        putToMaps(1.75, 21.5, 26.75, 0.9);
+        putToMaps(2.0, 24, 27.25, 0.97);
+        putToMaps(2.25, 25.5, 28.25, 0.95);
+        putToMaps(2.5, 27, 28.75, 1);
+        putToMaps(3.0, 30, 30.25, 1);
+        putToMaps(3.5, 31.75, 32, 1.05);
     }
 
     /**
