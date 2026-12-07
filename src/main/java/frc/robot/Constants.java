@@ -12,7 +12,7 @@ import frc.robot.subsystems.drivetrain.constants.ChassisType;
 
 public class Constants {
     public static final ChassisType CHASSIS_TYPE = ChassisType.COMPBOT;
-    public static final boolean IS_COMP = true;
+    public static final boolean IS_COMP = false;
     public static final Alliance DEFAULT_ALLIANCE = Alliance.Blue;
     
     public static final Mode simMode = Mode.SIM;
