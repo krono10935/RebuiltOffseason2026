@@ -22,6 +22,7 @@ import frc.robot.GeneralRobotState;
 import frc.robot.subsystems.drivetrain.constants.SysIDConstants;
 import frc.robot.subsystems.shooter.ShotCalculator.ShootingParameters;
 import frc.robot.subsystems.shooter.ShotCalculator.ValidityState;
+import frc.robot.subsystems.shooter.flywheel.FlywheelConstants;
 import frc.robot.subsystems.shooter.flywheel.FlywheelSubsystem;
 import frc.robot.subsystems.shooter.hood.HoodSubsystem;
 
@@ -187,6 +188,14 @@ public class ShooterSubsystem extends SubsystemBase {
      */
     public Command toggleDisableShooter(){
         return flywheel.toggleDisableFlywheelCommand().alongWith(hood.toggleDisableHoodCommand());
+    }
+
+    public Command spinDownCommand(){
+        return Commands.run(this::spinDown);
+    }
+
+    private void spinDown(){
+        flywheel.spinUpCommand(() -> FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
     }
 }
 

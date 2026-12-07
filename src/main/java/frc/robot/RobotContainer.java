@@ -153,8 +153,6 @@ public class RobotContainer {
 
     autoChooser = registerNamedCommand();
 
-    drivetrain.setDefaultCommand(drivetrain.driveCommand());
-
     // driverXboxController.a().whileTrue(rollerSubsystem.turnOnRoller())
     //   .onFalse(rollerSubsystem.turnOffRoller());
 

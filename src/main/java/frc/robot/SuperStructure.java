@@ -112,7 +112,7 @@ public class SuperStructure extends SuperStructureBase {
         shootingAngularSupplier = new ShootingAngularSupplier(shooter);
 
         disabledAllCommand = Commands.parallel(
-                shooter.disableShooterCommand(), 
+                shooter.spinDownCommand(), 
                 drivetrain.stopCommand(), 
                 indexer.turnOffIndexer(), 
                 intake.haltAllIntakeCommand()
@@ -227,7 +227,7 @@ public class SuperStructure extends SuperStructureBase {
         return Commands.parallel(
                 intakeCommand,
                 indexerCommand,
-                shooter.disableShooterCommand(),
+                shooter.spinDownCommand(),
                 drivetrain.driveCommand()
         ).withName("NormalCommand");
     }
