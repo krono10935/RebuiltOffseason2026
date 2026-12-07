@@ -195,7 +195,7 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     private void spinDown(){
-        flywheel.spinUpCommand(() -> FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
+        flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
     }
 }
 

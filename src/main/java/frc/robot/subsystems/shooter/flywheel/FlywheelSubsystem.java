@@ -59,7 +59,7 @@ public class FlywheelSubsystem extends SubsystemBase {
    * commands the io to set the wanted flywheel speed
    * @param mps the wanted speed in meters/second
    */
-  private void spinUp(double mps){
+  public void spinUp(double mps){
     if (isDisabled) return;
     io.spinUp(mps);
   }
