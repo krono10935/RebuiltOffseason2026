@@ -98,7 +98,7 @@ public abstract class Drivetrain extends SubsystemBase {
    * Resets the gyro
    */
   public void resetGyro(){
-      gyro.reset(AllianceFlipUtil.apply(Rotation2d.k180deg));
+      gyro.reset(AllianceFlipUtil.apply(Rotation2d.kZero));
   }
 
   /**
