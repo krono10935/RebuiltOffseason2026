@@ -199,9 +199,9 @@ public class ShooterSubsystem extends SubsystemBase {
         return cmd;
     }
 
-    private void spinDown(){
-        flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
-    }
+    // private void spinDown(){
+    //     flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
+    // }
 }
 
 

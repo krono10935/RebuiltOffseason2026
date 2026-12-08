@@ -128,6 +128,7 @@ public class RobotContainer {
     pivotSubsystem = new PivotSubsystem();
 
     flywheelSubsystem = new FlywheelSubsystem();
+    flywheelSubsystem.setDefaultCommand(flywheelSubsystem.idleCommand());
     hoodSubsystem = new HoodSubsystem();
     shooterSubsystem = new ShooterSubsystem(flywheelSubsystem, hoodSubsystem);
 
@@ -411,11 +412,14 @@ public class RobotContainer {
 
      NamedCommands.registerCommand("openPivotOffRoller", intakeCoordinator.openPivotOffRoller(false));
 
-     NamedCommands.registerCommand("ShootAndAim", Commands.parallel(
-       shooterSubsystem.shootCommand(),
-       intakeCoordinator.disableIntake(true),
-       indexerSubsystem.turnOnIndexer()
-     ));
+    //  NamedCommands.registerCommand("ShootAndAim", Commands.parallel(
+    //    shooterSubsystem.shootCommand(),
+    //    intakeCoordinator.disableIntake(true),
+    //    indexerSubsystem.turnOnIndexer()
+    //  ));
+
+    NamedCommands.registerCommand("ShootAndAim", Commands.waitUntil(shooterSubsystem.isReadyToShoot(() -> false))
+      .andThen(indexerSubsystem.turnOnIndexer()));
 
      NamedCommands.registerCommand("SpinUp", shooterSubsystem.spinDownCommand());
 
