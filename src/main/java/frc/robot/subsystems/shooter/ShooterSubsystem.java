@@ -194,14 +194,14 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public Command spinDownCommand(){
 
-        Command cmd = Commands.run(this::spinDown).alongWith((hood.setAngleCommand(() -> Rotation2d.kZero).until(hood::isAtGoal)));
+        Command cmd = hood.setAngleCommand(() -> Rotation2d.kZero).until(hood::isAtGoal);
         cmd.addRequirements(this);
         return cmd;
     }
 
-    private void spinDown(){
-        flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
-    }
+    // private void spinDown(){
+    //     flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
+    // }
 }
 
 

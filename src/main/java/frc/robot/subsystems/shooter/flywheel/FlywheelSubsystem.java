@@ -189,4 +189,8 @@ public class FlywheelSubsystem extends SubsystemBase {
       }
     });
   }
+
+  public Command idleCommand() {
+  return Commands.run(this::spinDown, this).withName("idleFlywheel");
+  }
 }
