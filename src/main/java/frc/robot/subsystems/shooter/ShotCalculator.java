@@ -168,7 +168,7 @@ public class ShotCalculator {
 
         putToMaps(0.75, 2, 27.5, 0.85);
         putToMaps(1, 10, 25, 0.97);
-        putToMaps(1.25, 15, 25, 0.8);
+        putToMaps(1.25, 15, 26, 0.8);
         putToMaps(1.5, 19, 26, 0.9);
         putToMaps(1.75, 21.5, 26.5, 0.9);
         putToMaps(2.0, 24, 27, 0.97);

@@ -60,7 +60,7 @@ public class FlywheelConstants {
      */
     public static final double TIMEOUT = 10;
 
-    public static final double IDLE_FLYWHEEL_SPEED_MPS = 20;
+    public static final double IDLE_FLYWHEEL_SPEED_MPS = 25;
         
     /**
      * @param isInverted should the motor's output be inverted

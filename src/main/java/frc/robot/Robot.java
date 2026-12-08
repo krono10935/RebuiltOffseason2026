@@ -76,7 +76,7 @@ public class Robot extends LoggedRobot {
       switch (Constants.currentMode) {
         case REAL:
             if (!Constants.isPit){
-              File disk = new File("/U");
+              File disk = new File("/U/logs");
 
               if(disk.exists()){
                   Logger.addDataReceiver(new WPILOGWriter());
@@ -85,9 +85,8 @@ public class Robot extends LoggedRobot {
                   Logger.addDataReceiver(new WPILOGWriter("/home/lvuser"));
               }
               
-          } else {
-              Logger.addDataReceiver(new NT4Publisher());
           }
+          Logger.addDataReceiver(new NT4Publisher());
           break;
 
         case SIM:
