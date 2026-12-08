@@ -32,6 +32,7 @@ import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.path.PathPlannerPath;
 
+import edu.wpi.first.math.filter.Debouncer.DebounceType;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.RobotState;
@@ -55,6 +56,7 @@ import frc.robot.subsystems.shooter.flywheel.FlywheelSubsystem;
 import frc.robot.subsystems.shooter.hood.HoodSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.Vision.VisionConsumer;
+import frc.robot.utils.ShootingAngularSupplier;
 
 public class RobotContainer {
 
@@ -412,10 +414,19 @@ public class RobotContainer {
      NamedCommands.registerCommand("openPivotOffRoller", intakeCoordinator.openPivotOffRoller(false));
 
      NamedCommands.registerCommand("ShootAndAim", Commands.parallel(
-       shooterSubsystem.shootCommand(),
-       intakeCoordinator.disableIntake(true),
-       indexerSubsystem.turnOnIndexer()
+                 shooterSubsystem.shootCommand() ,
+                intakeCoordinator.closePivotOnRoller(false),
+                
+                indexerSubsystem.turnOnIndexer()
+                        .onlyWhile(shooterSubsystem.isReadyToShoot(() -> false)
+                                .debounce(0.3, DebounceType.kFalling)),
+
+                 drivetrain.driveAndHomeToAngleSupplier(new ShootingAngularSupplier(shooterSubsystem))
+                          
      ));
+
+      
+
 
      NamedCommands.registerCommand("SpinUp", shooterSubsystem.spinDownCommand());
 

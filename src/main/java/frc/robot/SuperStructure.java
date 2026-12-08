@@ -261,7 +261,7 @@ public class SuperStructure extends SuperStructureBase {
         ).withName("ShootingState");
     }
 
-    private Command getIndexerWaitCommand(){
+    public Command getIndexerWaitCommand(){
         return Commands.waitSeconds(0.2).andThen(Commands.waitUntil(shooter.isReadyToShoot(() -> shootingAngularSupplier.isDelivery())).alongWith(Commands.runOnce(() -> Logger.recordOutput("IndexerCommand", "wallahi"))));
 
     }

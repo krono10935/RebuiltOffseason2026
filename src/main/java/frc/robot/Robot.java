@@ -189,6 +189,8 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     m_autonomousCommand = RobotContainer.getInstance().getAutonomousCommand();
 
+    RobotContainer.getInstance().getFlywheel().setDefaultCommand(RobotContainer.getInstance().getShooter().spinDownCommand());
+
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
@@ -200,6 +202,9 @@ public class Robot extends LoggedRobot {
   @Override
   public void autonomousExit() {
     Drivetrain dt = RobotContainer.getInstance().getDrivetrain();
+
+    RobotContainer.getInstance().getFlywheel().setDefaultCommand(RobotContainer.getInstance().getFlywheel().idle());
+
     if (dt instanceof DrivetrainReal){
       ((DrivetrainReal)dt).stop();
     } else {
