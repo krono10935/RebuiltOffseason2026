@@ -303,8 +303,7 @@ public class DrivetrainReal extends Drivetrain {
    
         return driveBySpeedsSupplier(
             () -> new DriveSpeeds(
-                homeToSupplierChassisSpeedsCalculator.getControllerInputs(), 
-                false))
+                homeToSupplierChassisSpeedsCalculator.getControllerInputs()))
         .beforeStarting(
             Commands.runOnce(homeToSupplierChassisSpeedsCalculator::resetThetaController, this))
             .withName("DriveAndHomeToAngle");

@@ -1,5 +1,7 @@
 package frc.robot.subsystems.indexer;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
@@ -35,11 +37,13 @@ public class IndexerIOCTRE implements IndexerIO {
     @Override
     public void stop() {
         getLeadMotor().stopMotor();
+        Logger.recordOutput("Indexer/dutycyle", 0);
     }
 
     @Override
     public void setDutyCycle(double dutyCycle) {
         getLeadMotor().set(dutyCycle);
+        Logger.recordOutput("Indexer/dutycycle", dutyCycle);
     }
 
     @Override

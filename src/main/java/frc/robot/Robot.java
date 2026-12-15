@@ -49,6 +49,8 @@ public class Robot extends LoggedRobot {
     CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand().ignoringDisable(true));
 
     container = RobotContainer.getInstance();
+
+    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
   }
 
   private void initializeLogging(){
@@ -67,14 +69,14 @@ public class Robot extends LoggedRobot {
           if (Constants.simMode == Mode.SIM) {
             Logger.addDataReceiver(new NT4Publisher());
           } else {
-            Logger.addDataReceiver(new NT4Publisher());
+            replayMode();
           }
       }
      } else {
       switch (Constants.currentMode) {
         case REAL:
             if (!Constants.isPit){
-              File disk = new File("/U");
+              File disk = new File("/U/logs");
 
               if(disk.exists()){
                   Logger.addDataReceiver(new WPILOGWriter());
@@ -83,9 +85,8 @@ public class Robot extends LoggedRobot {
                   Logger.addDataReceiver(new WPILOGWriter("/home/lvuser"));
               }
               
-          } else {
-              Logger.addDataReceiver(new NT4Publisher());
           }
+          Logger.addDataReceiver(new NT4Publisher());
           break;
 
         case SIM:
@@ -136,7 +137,7 @@ public class Robot extends LoggedRobot {
         Logger.recordOutput("PDH/ChannelPower/" + i, conduit.getPDPChannelCurrent(i) * voltage);
     }
     Logger.recordOutput("PDH/Total Power", conduit.getPDPTotalCurrent() * voltage);
-
+    Logger.recordOutput("Battery Voltage", voltage);
     Logger.recordOutput("drivetrain/estimated pose", GeneralRobotState.getInstance().getEstimatedPose());
     GeneralRobotState.getInstance().getField().setRobotPose(GeneralRobotState.getInstance().getEstimatedPose());
 
@@ -188,6 +189,8 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     m_autonomousCommand = RobotContainer.getInstance().getAutonomousCommand();
 
+    RobotContainer.getInstance().getFlywheel().setDefaultCommand(RobotContainer.getInstance().getShooter().spinDownCommand());
+
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
@@ -199,6 +202,9 @@ public class Robot extends LoggedRobot {
   @Override
   public void autonomousExit() {
     Drivetrain dt = RobotContainer.getInstance().getDrivetrain();
+
+    RobotContainer.getInstance().getFlywheel().setDefaultCommand(RobotContainer.getInstance().getFlywheel().idle());
+
     if (dt instanceof DrivetrainReal){
       ((DrivetrainReal)dt).stop();
     } else {
@@ -212,7 +218,7 @@ public class Robot extends LoggedRobot {
       m_autonomousCommand.cancel();
     }
 
-    m_teleopSuperStructre = SuperStructure.getInstance().getCommand();
+    HubTimingUtil.getInstance().checkDidWin();
 
     if (m_teleopSuperStructre != null) {
       CommandScheduler.getInstance().schedule(m_teleopSuperStructre);

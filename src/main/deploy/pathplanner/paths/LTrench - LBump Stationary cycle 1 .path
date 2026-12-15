@@ -97,8 +97,21 @@
       "minWaypointRelativePos": 2.229802513464991,
       "maxWaypointRelativePos": 2.5583482944344706,
       "constraints": {
-        "maxVelocity": 2.0,
+        "maxVelocity": 3.0,
         "maxAcceleration": 3.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0.25,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 1.1,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
         "nominalVoltage": 12.0,
@@ -108,6 +121,23 @@
   ],
   "pointTowardsZones": [],
   "eventMarkers": [
+    {
+      "name": "Spin up",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "SpinUp"
+        }
+      }
+    },
+    {
+      "name": "OpenHopper",
+      "waypointRelativePos": 0.04,
+      "endWaypointRelativePos": null,
+      "command": null
+    },
     {
       "name": "",
       "waypointRelativePos": 0.26570915619389596,
@@ -140,7 +170,7 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0.0,
+    "velocity": 0.001,
     "rotation": -48.71107455495569
   },
   "reversed": false,

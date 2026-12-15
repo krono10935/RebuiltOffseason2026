@@ -115,7 +115,7 @@ public class IntakeCoordinator {
      * @return A command that opens the pivot and turns the roller off(at the same time).
      */
     public Command closePivotOnRoller(boolean changePivotStateSlow){
-        return intakeCommandFactory(RollerState.OFF, PivotState.CLOSE, changePivotStateSlow);
+        return intakeCommandFactory(RollerState.ON, PivotState.CLOSE, changePivotStateSlow);
     }
 
     public Command openWithHopper() {

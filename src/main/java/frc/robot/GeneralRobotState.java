@@ -20,6 +20,8 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.Commands;
 
 public class GeneralRobotState {
 
@@ -33,7 +35,7 @@ public class GeneralRobotState {
   }
 
   private boolean hasIntakeOpened;
-  private final Alliance alliance;
+  private Alliance alliance;
   private SwerveDrivePoseEstimator poseEstimator;
   private Supplier<ChassisSpeeds> speedsSupplier;
   private final Field2d field;
@@ -41,7 +43,9 @@ public class GeneralRobotState {
   private Alert allianceAbsentAlert;
 
   private GeneralRobotState(){
-    Optional<Alliance> allianceMaybe = DriverStation.getAlliance();
+
+    CommandScheduler.getInstance().schedule(Commands.runOnce(() -> {
+      Optional<Alliance> allianceMaybe = DriverStation.getAlliance();
 
     allianceAbsentAlert = new Alert("Could not get alliance from FMS", AlertType.kWarning);
 
@@ -54,6 +58,8 @@ public class GeneralRobotState {
         Logger.recordOutput("DriverStation/Found alliance", false);
     }
 
+    }));
+    
     hasBalls = false;
 
     field = new Field2d();

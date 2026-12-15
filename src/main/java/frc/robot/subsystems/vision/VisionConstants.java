@@ -26,6 +26,10 @@ public class VisionConstants {
      * Max ambiguity for single-tag targets (0 to 1)
      */
     public static final double MAX_SINGLE_AMBIGUTY = 0.1;
+    /**
+     * the maximum time allowed between each camera heartbeat (for limelight isConnected)
+     */
+    public static final double TIMEOUT_SECONDS = 0.5;
 
     public record StdDevsFactors(double xyStdFactor,double thetaStdFactor,double minXyStd,double minThetaStd) {
     }
@@ -47,7 +51,7 @@ public class VisionConstants {
                 new Translation3d(0.238, 0.045, 0.17), //meters
                 new Rotation3d(0, Units.degreesToRadians(-35), 0)
             ),
-            new StdDevsFactors(0, 0, 0.1, 0.3),
+            new StdDevsFactors(0, 0, 0, 0),
             new StdDevsFactors(0.15, 0.35, 0.1, 0.3)
         );
         

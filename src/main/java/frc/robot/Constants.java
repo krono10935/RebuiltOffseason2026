@@ -2,6 +2,7 @@ package frc.robot;
 
 import com.ctre.phoenix6.CANBus;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.RobotBase;
 import frc.lib.statemachine.StateMachine;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
@@ -14,13 +15,13 @@ public class Constants {
     public static final boolean IS_COMP = false;
     public static final Alliance DEFAULT_ALLIANCE = Alliance.Blue;
     
-    public static final Mode simMode = Mode.REPLAY;
+    public static final Mode simMode = Mode.SIM;
     public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
     public static final CANBus rioBus = new CANBus("rio");
     public static final CANBus canivoreBus = new CANBus("Canivore");
 
-    public static boolean isPit = false; //TODO update before match
+    public static boolean isPit = !DriverStation.isFMSAttached() ; //TODO update before match
 
     public static enum Mode {
         /**
@@ -56,4 +57,6 @@ public class Constants {
 
     public static final SuperStructureBase.SuperMode SHOOTING_CLOSED = new SuperStructureBase.SuperMode("SHOOTING_CLOSED");
     public static final SuperStructureBase.SuperMode SHOOTING_INTAKE = new SuperStructureBase.SuperMode("SHOOTING_INTAKE");
+    public static final SuperStructureBase.SuperMode DELIVERY_CLOSED = new SuperStructureBase.SuperMode("DELIVERY_CLOSED");
+    public static final SuperStructureBase.SuperMode DELIVERY_INTAKE = new SuperStructureBase.SuperMode("DELIVERY_INTAKE");
 }

@@ -3,9 +3,12 @@ package frc.robot.subsystems.shooter;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 
+import java.util.function.BooleanSupplier;
+
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -19,6 +22,7 @@ import frc.robot.GeneralRobotState;
 import frc.robot.subsystems.drivetrain.constants.SysIDConstants;
 import frc.robot.subsystems.shooter.ShotCalculator.ShootingParameters;
 import frc.robot.subsystems.shooter.ShotCalculator.ValidityState;
+import frc.robot.subsystems.shooter.flywheel.FlywheelConstants;
 import frc.robot.subsystems.shooter.flywheel.FlywheelSubsystem;
 import frc.robot.subsystems.shooter.hood.HoodSubsystem;
 
@@ -146,22 +150,37 @@ public class ShooterSubsystem extends SubsystemBase {
         Logger.recordOutput("Shooter/Command", this.getCurrentCommand() == null ? "None" : this.getCurrentCommand().getName());
         Logger.recordOutput("Shooter/shot parameters", params);
 
-        ShotCalculator.getInstance().clearShootingParameters();
-
-        SmartDashboard.putBoolean("Is Shooter Ready", isReadyToShoot().getAsBoolean());
+        SmartDashboard.putBoolean("Hub ready", isReadyToShoot(() ->false).getAsBoolean());
+        SmartDashboard.putBoolean("Delivery ready", isReadyToShoot(() ->true).getAsBoolean());
     }
 
    /**
     * checks whether the shooter is ready to shoot
     * @return if the shooter is ready to shoot
     */
-    public Trigger isReadyToShoot(){
+    public Trigger isReadyToShoot(BooleanSupplier isDelivery){
         return new Trigger(
-            ()-> flywheel.isAtGoal() && hood.isAtGoal() 
+            ()-> {
+
+                boolean canShoot = (isDelivery.getAsBoolean()) ? true : params.validityState() == ValidityState.VALID;
+
+                boolean isReady = flywheel.isAtGoal() && hood.isAtGoal() 
                 && GeneralRobotState.getInstance().getHasIntakeOpened() 
-                && params.validityState() == ValidityState.VALID
+                && canShoot;
+                
+                Logger.recordOutput("IsReadyToShoot", isReady);
+                return isReady;
+            }
         );
     }
+
+    public Command deliveryCommand(){
+        return Commands.parallel(
+            hood.setAngleCommand(() -> Rotation2d.fromDegrees(45)).andThen(hood.disableHoodCommand()),
+            flywheel.spinUpCommand(() -> 30.0)
+        ).finallyDo(flywheel::spinDown);
+    }
+
 
     /**
      * a command to toggle whether the shooter is enabled or disabled
@@ -169,6 +188,14 @@ public class ShooterSubsystem extends SubsystemBase {
      */
     public Command toggleDisableShooter(){
         return flywheel.toggleDisableFlywheelCommand().alongWith(hood.toggleDisableHoodCommand());
+    }
+
+    public Command spinDownCommand(){
+        return Commands.run(this::spinDown).alongWith((hood.setAngleCommand(() -> Rotation2d.kZero).until(hood::isAtGoal)));
+    }
+
+    private void spinDown(){
+        flywheel.spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
     }
 }
 

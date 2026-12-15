@@ -15,6 +15,8 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.FunctionalCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.Constants;
+
 import static edu.wpi.first.units.Units.Second;
 import static edu.wpi.first.units.Units.Volts;
 
@@ -30,7 +32,12 @@ public class FlywheelSubsystem extends SubsystemBase {
   private SysIdRoutine flywheelRoutine;
 
   public FlywheelSubsystem() {
-    io = RobotBase.isReal() ? new FlywheelIOReal() : new FlywheelIOSim();
+    io = switch(Constants.currentMode) {
+      case SIM -> new FlywheelIOSim();
+      case REAL -> new FlywheelIOReal();
+      case REPLAY -> new FlywheelIOReplay();
+    };
+
     inputs = new FlywheelInputsAutoLogged();
 
     this.flywheelRoutine = new SysIdRoutine(
@@ -52,7 +59,7 @@ public class FlywheelSubsystem extends SubsystemBase {
    * commands the io to set the wanted flywheel speed
    * @param mps the wanted speed in meters/second
    */
-  private void spinUp(double mps){
+  public void spinUp(double mps){
     if (isDisabled) return;
     io.spinUp(mps);
   }
@@ -85,6 +92,13 @@ public class FlywheelSubsystem extends SubsystemBase {
    */
   public void stop(){
     io.stop();
+  }
+
+  /**
+   * commands the io to spin down the flywheel (set to idle speed)
+   */
+  public void spinDown() {
+    spinUp(FlywheelConstants.IDLE_FLYWHEEL_SPEED_MPS);
   }
 
   /**
